@@ -12,8 +12,18 @@ import {
   quote, contact, serviceAreas, faqs, reviewsPage, blog, blogPost, privacy, terms
 } from './src/pages-more.mjs';
 
-const OUT = process.cwd();
+/* Output directory.
+   `node build.mjs`        writes the pages next to the source (local preview)
+   `node build.mjs dist`   writes a self-contained folder, assets included
+                           (used by the Vercel build) */
+const OUT = process.argv[2] ? path.resolve(process.cwd(), process.argv[2]) : process.cwd();
 const written = [];
+
+if (OUT !== process.cwd()) {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.cpSync(path.join(process.cwd(), 'assets'), path.join(OUT, 'assets'), { recursive: true });
+}
 
 function write(slug, html) {
   fs.writeFileSync(path.join(OUT, slug), html, 'utf8');

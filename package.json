@@ -1,0 +1,12 @@
+{
+  "name": "pest-control-unit-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pest Control Unit — Melbourne pest control website",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs dist",
+    "dev": "node build.mjs && python -m http.server 8123"
+  },
+  "engines": { "node": ">=18" }
+}
