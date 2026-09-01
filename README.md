@@ -52,16 +52,25 @@ Save the client's logo as **`assets/img/logo.png`** (or `.svg` / `.webp`).
 The build detects it automatically and swaps out the built-in placeholder lockup — no code change.
 Recommended: transparent PNG or SVG, around 600×190px.
 
-### 2. Connect the forms
-Open **`assets/js/config.js`** and paste a form endpoint:
+### 2. Turn on email notifications  ← the one thing still outstanding
+Leads are **already being captured** in Supabase. The email notification needs one
+API key, because sending email requires an email provider:
 
-```js
-formEndpoint: 'https://formspree.io/f/xxxxxxxx',
-```
+1. Sign up at **resend.com** (free, 3,000 emails/month).
+2. Add the domain **pestcontrolunit.au** and add the DNS records Resend gives you
+   (needed so email can be sent *to* and *from* your own domain).
+3. Create an API key, then in the Supabase dashboard go to
+   **Edge Functions → submit-lead → Secrets** and add:
 
-Free options that work with the existing code: **Formspree**, **Web3Forms**, **Netlify Forms**, or your own API.
-Until it is set, forms fall back to opening the visitor's email app pre-filled — nothing breaks, but you will lose some mobile leads, so do this before launch.
-No rebuild needed; just save and re-upload that one file.
+   | Secret | Value |
+   |---|---|
+   | `RESEND_API_KEY` | `re_...` (your key) |
+   | `NOTIFY_EMAIL` | `info@pestcontrolunit.au` |
+   | `FROM_EMAIL` | `Pest Control Unit <noreply@pestcontrolunit.au>` |
+
+Nothing to redeploy — the function picks the secrets up on the next submission.
+Until the key is set, every enquiry is still saved to the database and the
+`email_error` column records that no email was sent, so no lead is ever lost.
 
 ### 3. Replace the placeholder reviews
 `src/data.mjs` → the `reviews` array. Paste **real Google reviews**, delete `sample: true`
@@ -94,6 +103,32 @@ add it and it appears in the footer automatically). If the live domain is not
 The site deliberately says "fixed price agreed before we start" rather than showing invented
 figures. If they want real prices, add them to the service pages in `src/pages-core.mjs`
 (the "Pricing" section of `serviceDetail`).
+
+---
+
+## Where the leads go
+
+```
+website form  →  Supabase edge function `submit-lead`  →  leads table
+                                                       →  email to info@pestcontrolunit.au
+```
+
+**Supabase project:** `pest-control-unit` (region: Sydney)
+- Dashboard: https://supabase.com/dashboard/project/dqsyirnbpoklefvdxsin
+- Endpoint: `https://dqsyirnbpoklefvdxsin.supabase.co/functions/v1/submit-lead`
+- Table: `public.leads` — every enquiry with name, phone, email, suburb, pest,
+  urgency, property details, the page it came from, and whether the email went out.
+- Function source lives in this repo at `supabase/functions/submit-lead/index.ts`.
+
+**Security:** RLS is enabled on `leads` with no policies, so the public API cannot
+read or write it — only the edge function (service role) can. The function itself is
+protected by an origin allow-list, a honeypot field, field validation, a 12KB payload
+cap and a rate limit of 6 submissions per client per 5 minutes.
+
+**To view leads:** Supabase dashboard → Table Editor → `leads`.
+
+**If the endpoint is ever unreachable**, the site falls back to opening the visitor's
+email app pre-filled with their answers, so an enquiry is never silently lost.
 
 ---
 
@@ -132,8 +167,17 @@ generated for you.
 
 ## Deploying
 
-**Netlify / Vercel / Cloudflare Pages** — drag the whole folder in, or connect the repo.
-No build command needed (the HTML is already generated); publish directory = project root.
+**Currently deployed to Vercel** (project `pest-control-unit-melbourne`) from this
+repository's `master` branch. Build command `node build.mjs dist`, output directory `dist`.
+
+**Recommended next step — connect GitHub to Vercel** so every push deploys itself:
+Vercel → Settings → Login Connections → connect GitHub, then *Add New → Project →
+Import* `bilalfazal46/pest-control-unit-website`. That also gives you a clean
+production URL and removes the login gate on preview links
+(Settings → Deployment Protection → Vercel Authentication → Disabled).
+
+**Netlify / Cloudflare Pages** — connect the repo, build command `node build.mjs dist`,
+publish directory `dist`.
 
 **cPanel / shared hosting** — upload everything except `src/`, `build.mjs`, `.claude/` and
 `README.md` to `public_html`. Those files are only needed to regenerate the site.

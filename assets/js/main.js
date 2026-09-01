@@ -193,6 +193,17 @@
   function submitForm(form, opts) {
     opts = opts || {};
     var data = collect(form);
+
+    // Choice tiles submit slugs (used for deep links) — send the human
+    // label instead so the notification email reads properly.
+    var labels = {};
+    $$('.choice input:checked', form).forEach(function (input) {
+      var b = $('b', input.closest('.choice'));
+      if (!b) return;
+      (labels[input.name] = labels[input.name] || []).push(b.textContent.trim());
+    });
+    Object.keys(labels).forEach(function (k) { data[k] = labels[k].join(', '); });
+
     data.page = window.location.pathname;
     data.source = opts.name || 'website';
     data.submitted_at = new Date().toLocaleString('en-AU');
