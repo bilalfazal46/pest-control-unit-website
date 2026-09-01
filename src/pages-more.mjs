@@ -431,7 +431,7 @@ ${pageHero({
       <span class="score">5.0</span>
       <div>
         <div class="stars">${icon('star').repeat(5)}</div>
-        <p class="small muted" style="margin-top:6px">Based on customer reviews across Melbourne</p>
+        <p class="small muted" style="margin-top:6px">Rating shown here once your Google reviews are connected</p>
       </div>
       <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
     </div>
@@ -439,8 +439,8 @@ ${pageHero({
     <div class="callout warn reveal" style="margin-bottom:36px">
       <span class="co-ico">${icon('doc')}</span>
       <div>
-        <h4>Note for the site owner — placeholder content</h4>
-        <p>The reviews below are marked <strong>Sample</strong> so the page design is complete. Replace them with real, verified Google reviews in <code>src/data.mjs</code> (the <code>reviews</code> array) and remove <code>sample: true</code> before launch. Delete this notice at the same time.</p>
+        <h4>Placeholder reviews — replace before you advertise this page</h4>
+        <p>These are example reviews showing how the section looks, which is why each one is tagged <strong>Sample</strong>. Swap in real Google reviews in <code>src/data.mjs</code> (the <code>reviews</code> array), delete <code>sample: true</code> from each, and remove this notice. Presenting invented reviews as real customer feedback breaches Australian Consumer Law, so the tags stay until the real ones are in.</p>
       </div>
     </div>
 
