@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { icon } from './icons.mjs';
-import { illustration } from './illustrations.mjs';
+import { illustration, pestMotif } from './illustrations.mjs';
 import { site, services, generalFaqs } from './data.mjs';
 
 const IMG_DIR = path.join(process.cwd(), 'assets', 'img');
@@ -86,10 +86,12 @@ export const sectionHead = ({ eyebrow, title, text, center = false, cls = '' }) 
 
 export const serviceCard = (s, delay = 0) => `
   <article class="card svc-card reveal" data-delay="${delay}">
-    <span class="svc-ico">${icon(s.icon)}</span>
-    <h3>${s.name}</h3>
-    <p>${s.short}</p>
-    <a class="link-arrow" href="${s.slug}.html">Learn more ${icon('arrow')}</a>
+    <a class="svc-thumb" href="${s.slug}.html" aria-hidden="true" tabindex="-1">${pestMotif(s.icon)}</a>
+    <div class="svc-body">
+      <h3>${s.name}</h3>
+      <p>${s.short}</p>
+      <a class="link-arrow" href="${s.slug}.html">Learn more ${icon('arrow')}</a>
+    </div>
   </article>`;
 
 export const checkList = (items, dark = false) => `
@@ -448,8 +450,8 @@ export function page({ title, description, slug, body, schema = [], bodyClass = 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/enhance.css">
+<link rel="stylesheet" href="assets/css/styles.css?v=224fbee7">
+<link rel="stylesheet" href="assets/css/enhance.css?v=52423f82">
 
 <script type="application/ld+json">${localBusinessSchema()}</script>
 ${schema.map(s => `<script type="application/ld+json">${s}</script>`).join('\n')}
@@ -460,9 +462,9 @@ ${header(slug)}
 ${body}
 </main>
 ${footer()}
-<script src="assets/js/config.js" defer></script>
-<script src="assets/js/enhance.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/config.js?v=10173be1" defer></script>
+<script src="assets/js/enhance.js?v=795a1830" defer></script>
+<script src="assets/js/main.js?v=662f421f" defer></script>
 </body>
 </html>`;
 }

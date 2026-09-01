@@ -427,32 +427,47 @@ ${pageHero({
 
 <section class="section">
   <div class="container">
-    <div class="rating-summary reveal" style="margin-bottom:40px">
-      <span class="score">5.0</span>
-      <div>
-        <div class="stars">${icon('star').repeat(5)}</div>
-        <p class="small muted" style="margin-top:6px">Rating shown here once your Google reviews are connected</p>
+    ${reviews.length ? `
+      <div class="rating-summary reveal" style="margin-bottom:40px">
+        <span class="score">5.0</span>
+        <div>
+          <div class="stars">${icon('star').repeat(5)}</div>
+          <p class="small muted" style="margin-top:6px">Based on ${reviews.length} customer reviews across Melbourne</p>
+        </div>
+        <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
       </div>
-      <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
-    </div>
-
-    <div class="callout warn reveal" style="margin-bottom:36px">
-      <span class="co-ico">${icon('doc')}</span>
-      <div>
-        <h4>Placeholder reviews — replace before you advertise this page</h4>
-        <p>These are example reviews showing how the section looks, which is why each one is tagged <strong>Sample</strong>. Swap in real Google reviews in <code>src/data.mjs</code> (the <code>reviews</code> array), delete <code>sample: true</code> from each, and remove this notice. Presenting invented reviews as real customer feedback breaches Australian Consumer Law, so the tags stay until the real ones are in.</p>
+      <div class="grid g-3">
+        ${reviews.map((r, i) => reviewCard(r, (i % 3) * 0.08)).join('')}
       </div>
-    </div>
-
-    <div class="grid g-3">
-      ${reviews.map((r, i) => reviewCard(r, (i % 3) * 0.08)).join('')}
-    </div>
+    ` : `
+      <div class="split narrow-media" style="align-items:center">
+        <div>
+          ${sectionHead({ eyebrow: 'Reviews', title: 'Our first reviews are on their way' })}
+          <p class="lead">We would rather show you nothing than show you invented testimonials. Every review published here will be a real one, written by a real Melbourne customer.</p>
+          <p class="lead">In the meantime, the fastest way to judge us is to call and ask. You will speak to the technician who would do the job — not a call centre — and you will get a fixed price before anything is booked.</p>
+          ${checkList([
+            'Licensed Victorian pest control technician',
+            'Fully insured for residential and commercial work',
+            'Fixed price agreed before any work starts',
+            'Warranty and free re-service on eligible treatments'
+          ])}
+          <div class="btn-row mt-32">
+            ${phoneBtn('btn btn-lg btn-call')}
+            <a class="btn btn-lg btn-outline" href="quote.html">Get a free quote${icon('arrow')}</a>
+          </div>
+        </div>
+        ${mediaFrame('reviews.jpg', 'Pest Control Unit protecting a Melbourne home', {
+          title: 'Been a customer?',
+          text: 'A Google review helps more than you think'
+        }, 'protection')}
+      </div>
+    `}
   </div>
 </section>
 
 <section class="section section-soft">
   <div class="container">
-    ${sectionHead({ eyebrow: 'Why customers stay with us', title: 'The reasons people call us back', center: true })}
+    ${sectionHead({ eyebrow: 'Our Promise', title: 'The reasons customers call us back', center: true })}
     <div class="grid g-3">
       ${[
         { i: 'clock', t: 'We turn up when we say', d: 'Confirmed appointment windows, a call when we are on the way, and no all day waiting.' },
@@ -468,7 +483,7 @@ ${pageHero({
   </div>
 </section>
 
-${ctaBand({ title: 'Join our happy customers', text: 'Book a licensed Melbourne technician and see the difference a proper treatment makes.' })}
+${ctaBand({ title: 'Judge us on the job, not the page', text: 'Book a licensed Melbourne technician and see the difference a proper treatment makes.' })}
 `;
 
 /* ---------- BLOG LIST -------------------------------------------------- */

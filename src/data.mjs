@@ -753,15 +753,13 @@ export const regions = [
    and delete `sample: true` so the "Sample" tag disappears.
    -------------------------------------------------------------------- */
 export const reviews = [
-  { sample: true, name: 'Sarah M.', suburb: 'Brunswick', service: 'Cockroach Control', text: 'We had cockroaches showing up in the kitchen every night and supermarket sprays did nothing. He found the nest behind the dishwasher, explained exactly what was happening and baited it properly. Two weeks on and we have not seen a single one.' },
-  { sample: true, name: 'David T.', suburb: 'Reservoir', service: 'Rat &amp; Mice Control', text: 'Something was running across the ceiling every night and we could not sleep. He went into the roof, showed me photos of the entry point above the gutter and set everything up the same visit. Noise stopped within a few days.' },
-  { sample: true, name: 'Priya K.', suburb: 'Footscray', service: 'End of Lease Treatment', text: 'Needed a flea treatment for my vacate and the agent wanted a receipt. Booked Tuesday, done Thursday, invoice in my inbox the same afternoon. Got my full bond back with no issues.' },
-  { sample: true, name: 'Michael R.', suburb: 'Doncaster', service: 'Termite Inspection', text: 'Booked an annual inspection after a neighbour found termites. He checked the subfloor and roof space properly rather than a quick walk around, and the written report was clear about what to fix in the garden beds. Money well spent for peace of mind.' },
-  { sample: true, name: 'Jess W.', suburb: 'Frankston', service: 'Wasp Nest Removal', text: 'European wasps had built a nest right next to the kids trampoline. Called in the morning and he came that afternoon. Handled it calmly and told us exactly how long to stay out of the yard.' },
-  { sample: true, name: 'Anthony C.', suburb: 'Melbourne CBD', service: 'Commercial Pest Control', text: 'We run a cafe so this had to be discreet and documented. He services us before opening, the reports are always ready for our food safety audit, and nothing has ever disrupted trade.' },
-  { sample: true, name: 'Linda H.', suburb: 'Point Cook', service: 'Spider Control', text: 'Redbacks under the outdoor furniture and webs all over the eaves. He cleared the webbing, treated everything including the letterbox and the kids play equipment, and it has stayed clear all summer.' },
-  { sample: true, name: 'Tom B.', suburb: 'St Kilda', service: 'Bed Bug Treatment', text: 'Picked up bed bugs from a holiday and was panicking. He talked me through the prep, treated the whole room rather than just the mattress and came back a fortnight later to check. Completely gone.' },
-  { sample: true, name: 'Nadia S.', suburb: 'Craigieburn', service: 'Ant Control', text: 'Ant trails across the kitchen bench every morning for months. He identified the species, baited it and explained why spraying them myself had been making it worse. Gone within about a week.' }
+  /* Real customer reviews only. Paste each one in this shape and rebuild —
+     the reviews page and the homepage section fill themselves in:
+
+     { name: 'Sarah M.', suburb: 'Brunswick', service: 'Cockroach Control',
+       text: 'exactly what the customer wrote' },
+
+     Ask on the day you finish a job — that is when people actually write them. */
 ];
 
 /* ---------- FAQs (general) ------------------------------------------- */

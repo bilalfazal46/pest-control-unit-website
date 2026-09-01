@@ -239,13 +239,27 @@ ${pestBand()}
 
 <section class="section section-soft">
   <div class="container">
-    ${sectionHead({ eyebrow: 'Reviews', title: 'What Melbourne customers say', center: true })}
-    <div class="grid g-3">
-      ${reviews.slice(0, 3).map((r, i) => reviewCard(r, i * 0.08)).join('')}
-    </div>
-    <div class="center" style="margin-top:34px">
-      <a class="btn btn-outline" href="reviews.html">Read more reviews${icon('arrow')}</a>
-    </div>
+    ${reviews.length
+      ? `${sectionHead({ eyebrow: 'Reviews', title: 'What Melbourne customers say', center: true })}
+         <div class="grid g-3">
+           ${reviews.slice(0, 3).map((r, i) => reviewCard(r, i * 0.08)).join('')}
+         </div>
+         <div class="center" style="margin-top:34px">
+           <a class="btn btn-outline" href="reviews.html">Read more reviews${icon('arrow')}</a>
+         </div>`
+      : `${sectionHead({ eyebrow: 'Our Promise', title: 'What every customer gets from us', center: true })}
+         <div class="grid g-3">
+           ${[
+             { i: 'clock', t: 'We turn up when we say', d: 'A confirmed appointment window and a call when we are on the way. No all day waiting around.' },
+             { i: 'money', t: 'The price does not change', d: 'What we quote is what you pay. Any extra work is discussed and agreed before we do it.' },
+             { i: 'checkCircle', t: 'We come back if we need to', d: 'Eligible treatments carry a warranty period with a free re-service if activity returns.' }
+           ].map((c, n) => `
+             <div class="card reveal" data-delay="${n * 0.08}">
+               <span class="svc-ico">${icon(c.i)}</span>
+               <h3>${c.t}</h3>
+               <p style="color:var(--ink-500);margin-top:8px">${c.d}</p>
+             </div>`).join('')}
+         </div>`}
   </div>
 </section>
 
@@ -481,7 +495,7 @@ ${trustStrip()}
       ${mediaFrame(`${s.slug}.jpg`, `${s.name} in Melbourne`, {
         title: 'Warranty available*',
         text: 'Free re-service if activity returns'
-      }, s.slug === 'commercial-pest-control' ? 'commercial' : 'house')}
+      }, s.slug)}
     </div>
   </div>
 </section>

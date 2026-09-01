@@ -213,5 +213,174 @@ const SCENES = {
   map: melbourneMap
 };
 
+
+/* ---------- 5. Per-pest scenes ---------------------------------------
+   Each service page gets its own picture: the pest itself, large, in the
+   setting it is actually found in.
+   ------------------------------------------------------------------- */
+const B = '#9fc9ff';      // line work
+const G = '#28d17c';      // accent
+
+const backdrop = `
+  <rect width="760" height="570" fill="url(#sky)"/>
+  <circle cx="380" cy="280" r="250" fill="url(#glow)" opacity=".5"/>
+  <g opacity=".15" stroke="#7fbaff" stroke-width="1">
+    ${Array.from({ length: 9 }, (_, i) => `<line x1="0" y1="${i * 70}" x2="760" y2="${i * 70}"/>`).join('')}
+    ${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 76}" y1="0" x2="${i * 76}" y2="570"/>`).join('')}
+  </g>`;
+
+/* the setting behind each pest */
+const CONTEXTS = {
+  ants: `
+    <g stroke="${B}" stroke-width="2.6" fill="rgba(255,255,255,.05)">
+      <rect x="60" y="392" width="150" height="76" rx="4"/><rect x="216" y="392" width="150" height="76" rx="4"/>
+      <rect x="372" y="392" width="150" height="76" rx="4"/><rect x="528" y="392" width="150" height="76" rx="4"/>
+    </g>
+    <path d="M70 356c120-34 250 26 360-14 70-26 130-10 170 22" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="7 9"/>
+    <path d="M556 392c14-26 44-34 66-14" fill="none" stroke="${B}" stroke-width="2.6"/>`,
+  cockroach: `
+    <g stroke="${B}" stroke-width="2.8" fill="rgba(255,255,255,.06)">
+      <rect x="70" y="330" width="230" height="140" rx="8"/><line x1="185" y1="330" x2="185" y2="470"/>
+      <rect x="470" y="300" width="220" height="170" rx="8"/>
+      <circle cx="580" cy="386" r="42" fill="rgba(255,255,255,.04)"/>
+    </g>
+    <line x1="40" y1="330" x2="720" y2="330" stroke="${B}" stroke-width="3"/>
+    <path d="M300 470h170" stroke="${G}" stroke-width="3" stroke-dasharray="8 8"/>`,
+  spider: `
+    <path d="M60 96h640" stroke="${B}" stroke-width="3"/>
+    <path d="M60 96 200 250 60 250M700 96 560 250 700 250" fill="none" stroke="${B}" stroke-width="2.4" opacity=".7"/>
+    <g fill="none" stroke="${B}" stroke-width="1.8" opacity=".8">
+      <path d="M60 96 300 300M120 96 300 300M180 96 300 300M60 150 300 300M60 210 300 300"/>
+      <path d="M104 140c40 30 74 64 100 108M148 140c30 34 56 70 78 112M84 190c46 26 84 60 116 100"/>
+    </g>`,
+  rodent: `
+    <g stroke="${B}" stroke-width="3" fill="none">
+      <path d="M40 190 380 60l340 130"/><path d="M110 190h540v96H110Z" fill="rgba(255,255,255,.05)"/>
+      <path d="M180 286v92M320 286v92M460 286v92M600 286v92"/>
+      <path d="M60 440h640" stroke-width="3.4"/>
+    </g>
+    <path d="M602 190v-26h56v26" fill="none" stroke="${G}" stroke-width="3.4"/>`,
+  flea: `
+    <g stroke="${B}" stroke-width="2.6" fill="rgba(255,255,255,.05)">
+      <rect x="440" y="330" width="250" height="120" rx="46"/>
+      <rect x="474" y="360" width="182" height="62" rx="28" fill="rgba(255,255,255,.04)"/>
+    </g>
+    <g stroke="${B}" stroke-width="2" opacity=".65">
+      ${Array.from({ length: 16 }, (_, i) => `<line x1="${40 + i * 26}" y1="470" x2="${40 + i * 26}" y2="440"/>`).join('')}
+    </g>
+    <line x1="30" y1="470" x2="730" y2="470" stroke="${B}" stroke-width="3"/>
+    <path d="M60 300c60-16 120-16 180 0" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="7 8"/>`,
+  bedbug: `
+    <g stroke="${B}" stroke-width="3" fill="rgba(255,255,255,.06)">
+      <rect x="90" y="300" width="580" height="130" rx="16"/>
+      <rect x="90" y="300" width="580" height="34" rx="16" fill="rgba(63,149,245,.16)"/>
+      <path d="M130 430v52M630 430v52"/>
+    </g>
+    <g stroke="${G}" stroke-width="2.6" stroke-dasharray="7 7">
+      <line x1="90" y1="334" x2="670" y2="334"/><line x1="90" y1="398" x2="670" y2="398"/>
+    </g>`,
+  wasp: `
+    <path d="M40 120h680" stroke="${B}" stroke-width="3.4"/>
+    <path d="M300 120 380 60l80 60" fill="none" stroke="${B}" stroke-width="3"/>
+    <g fill="rgba(255,255,255,.06)" stroke="${B}" stroke-width="2.6">
+      <ellipse cx="200" cy="200" rx="66" ry="74"/>
+      <path d="M200 126v148M134 200h132" opacity=".55"/>
+      <ellipse cx="200" cy="200" rx="34" ry="40" opacity=".5"/>
+    </g>
+    <path d="M200 274c0 44 20 76 46 104" fill="none" stroke="${G}" stroke-width="2.6" stroke-dasharray="7 8"/>`,
+  bee: `
+    <g stroke="${B}" stroke-width="3" fill="rgba(255,255,255,.05)">
+      <rect x="70" y="150" width="240" height="300" rx="10"/>
+      <path d="M70 230h240M70 310h240M70 390h240"/>
+    </g>
+    <g fill="none" stroke="${G}" stroke-width="2.6">
+      <path d="M310 260c60-30 120-30 180 0"/><circle cx="322" cy="238" r="12"/>
+    </g>
+    <g stroke="${B}" stroke-width="2.4" fill="none" opacity=".8">
+      <path d="M520 330c30-52 96-52 126 0-30 52-96 52-126 0Z"/>
+    </g>`,
+  termite: `
+    <g stroke="${B}" stroke-width="3" fill="rgba(255,255,255,.05)">
+      <rect x="80" y="120" width="90" height="350" rx="4"/>
+      <rect x="600" y="120" width="90" height="350" rx="4"/>
+      <rect x="80" y="120" width="610" height="72" rx="4"/>
+    </g>
+    <path d="M124 470c0-90 8-160 8-236" fill="none" stroke="${G}" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M646 470c0-70-6-120-6-180" fill="none" stroke="${G}" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    <line x1="30" y1="470" x2="730" y2="470" stroke="${B}" stroke-width="3.4"/>`,
+  possum: `
+    <g stroke="${B}" stroke-width="3" fill="none">
+      <path d="M40 250 380 100l340 150"/>
+      ${Array.from({ length: 7 }, (_, i) => `<path d="M${130 + i * 76} 214l40-18"/>`).join('')}
+      <path d="M110 250h540v70H110Z" fill="rgba(255,255,255,.05)"/>
+    </g>
+    <path d="M470 250v-30h64v30" fill="none" stroke="${G}" stroke-width="3.6"/>
+    <path d="M700 120c-40 60-40 120 0 180" fill="none" stroke="${B}" stroke-width="2.6" opacity=".7"/>`,
+  key: `
+    <g stroke="${B}" stroke-width="3" fill="rgba(255,255,255,.05)">
+      <rect x="90" y="150" width="250" height="310" rx="10"/>
+      <path d="M126 220h178M126 280h178M126 340h120"/>
+      <rect x="430" y="200" width="240" height="180" rx="12"/>
+      <path d="M470 260h160M470 310h100"/>
+    </g>
+    <circle cx="600" cy="430" r="26" fill="none" stroke="${G}" stroke-width="3.4"/>
+    <path d="M622 448 690 512" stroke="${G}" stroke-width="3.4"/>`,
+  spray: `
+    <g stroke="${B}" stroke-width="3" fill="rgba(255,255,255,.05)">
+      <path d="M120 200 380 70l260 130v270H120Z"/>
+      <rect x="330" y="330" width="100" height="140" rx="6"/>
+    </g>
+    <path d="M70 470v-40h620v40" fill="none" stroke="${G}" stroke-width="3.4" stroke-dasharray="9 8"/>`
+};
+
+/* scene = backdrop + setting + the pest, large, plus two labels */
+const pestScene = (ctxKey, iconName, label1, l1x, l1y, l1tx, l1ty, label2, l2x, l2y, l2tx, l2ty) => () => `
+<svg class="illo" viewBox="0 0 760 570" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  ${defs}
+  ${backdrop}
+  ${CONTEXTS[ctxKey] || ''}
+  ${at(iconName, 250, 130, 260, '#e8f1fb')}
+  ${at(iconName, 90, 90, 70, '#7fbaff', '.55')}
+  ${at(iconName, 620, 430, 84, '#7fbaff', '.5')}
+  ${chip(l1x, l1y, label1, l1tx, l1ty)}
+  ${chip(l2x, l2y, label2, l2tx, l2ty)}
+</svg>`;
+
+Object.assign(SCENES, {
+  'ant-control':       pestScene('ants', 'ant', 'Trails', 40, 300, 300, 350, 'Nest treated', 470, 402, 620, 430),
+  'cockroach-control': pestScene('cockroach', 'cockroach', 'Harbourage', 40, 250, 180, 360, 'Gel baiting', 500, 402, 590, 386),
+  'spider-control':    pestScene('spider', 'spider', 'Eaves &amp; webs', 40, 300, 200, 250, 'Redback zones', 470, 402, 620, 456),
+  'rodent-control':    pestScene('rodent', 'rodent', 'Roof void', 40, 250, 300, 230, 'Entry points', 470, 402, 630, 176),
+  'flea-treatment':    pestScene('flea', 'flea', 'Carpet &amp; bedding', 40, 300, 120, 452, 'Pet areas', 500, 260, 560, 380),
+  'bed-bug-treatment': pestScene('bedbug', 'bedbug', 'Seams &amp; frame', 40, 300, 140, 334, 'Follow-up visit', 490, 402, 630, 398),
+  'wasp-control':      pestScene('wasp', 'wasp', 'Nest removed', 40, 330, 200, 200, 'Eaves &amp; cavities', 470, 402, 400, 120),
+  'bee-removal':       pestScene('bee', 'bee', 'Hive in cavity', 40, 300, 180, 300, 'Relocation first', 470, 402, 580, 330),
+  'termite-inspection-treatment': pestScene('termite', 'termite', 'Mud tubes', 40, 300, 128, 380, 'Subfloor &amp; frame', 470, 402, 646, 380),
+  'possum-removal':    pestScene('possum', 'possum', 'Roof void', 40, 300, 300, 280, 'Proofing', 500, 402, 500, 226),
+  'end-of-lease-pest-control': pestScene('key', 'key', 'Receipt for your agent', 40, 300, 200, 280, 'After the clean', 470, 402, 600, 430),
+  'general-pest-control': pestScene('spray', 'spray', 'Inside &amp; out', 40, 300, 300, 250, 'Full perimeter', 470, 402, 640, 440),
+  'residential-pest-control': houseZones,
+  'commercial-pest-control': commercialZones
+});
+
+/* Small motif panel used as a thumbnail on service cards */
+export const pestMotif = (iconName) => `
+<svg class="motif" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="m-${iconName}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f6fd1"/><stop offset="1" stop-color="#0a2540"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="150" fill="url(#m-${iconName})"/>
+  <g opacity=".2" stroke="#cfe3fb" stroke-width="1">
+    ${Array.from({ length: 5 }, (_, i) => `<line x1="0" y1="${i * 34}" x2="320" y2="${i * 34}"/>`).join('')}
+    ${Array.from({ length: 10 }, (_, i) => `<line x1="${i * 34}" y1="0" x2="${i * 34}" y2="150"/>`).join('')}
+  </g>
+  <circle cx="160" cy="76" r="58" fill="rgba(255,255,255,.07)"/>
+  ${at(iconName, 108, 24, 104, '#ffffff')}
+  ${at(iconName, 22, 96, 40, '#9fc9ff', '.5')}
+  ${at(iconName, 262, 16, 34, '#9fc9ff', '.45')}
+</svg>`;
+
 export const illustration = (name) => (SCENES[name] || SCENES.protection)();
 export default SCENES;
