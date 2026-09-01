@@ -174,10 +174,10 @@ ${pestBand()}
             </div>`).join('')}
         </div>
       </div>
-      ${mediaFrame('why-us.jpg', 'Licensed Melbourne pest control technician treating a home', {
+      ${mediaFrame('why-us.jpg', 'Areas of a Melbourne home covered by a pest treatment', {
         title: 'Licensed &amp; fully insured',
         text: 'Every treatment carried out to Australian standards'
-      })}
+      }, 'house')}
     </div>
   </div>
 </section>
@@ -201,12 +201,29 @@ ${pestBand()}
 
 <section class="section">
   <div class="container">
-    ${sectionHead({
-      eyebrow: 'Service Areas',
-      title: 'Melbourne wide pest control',
-      text: 'We service metropolitan Melbourne — north, south, east, west, bayside and the Mornington Peninsula.',
-      center: true
-    })}
+    <div class="split" style="margin-bottom:clamp(38px,4vw,64px)">
+      <div>
+        ${sectionHead({
+          eyebrow: 'Service Areas',
+          title: 'Melbourne wide pest control'
+        })}
+        <p class="lead">We cover metropolitan Melbourne six days a week — the inner suburbs, north, east, west, south east, bayside and the Mornington Peninsula.</p>
+        ${checkList([
+          'Same day and next day appointments for urgent jobs',
+          'Technicians who know the pest pressure in your area',
+          'No travel surcharge anywhere in metro Melbourne',
+          'Early morning, after hours and Saturday bookings'
+        ])}
+        <div class="btn-row mt-32">
+          <a class="btn btn-primary" href="service-areas.html">Check your suburb${icon('arrow')}</a>
+          ${phoneBtn('btn btn-outline')}
+        </div>
+      </div>
+      ${mediaFrame('melbourne.jpg', 'Melbourne regions serviced by Pest Control Unit', {
+        title: '6 regions, 90+ suburbs',
+        text: 'Melbourne wide, 6 days a week'
+      }, 'map')}
+    </div>
     <div class="grid g-3">
       ${regions.map((r, i) => `
         <div class="region-card reveal" data-delay="${(i % 3) * 0.08}">
@@ -298,10 +315,10 @@ ${trustStrip()}
           <a class="btn btn-outline" href="quote.html">Get a free quote${icon('arrow')}</a>
         </div>
       </div>
-      ${mediaFrame('about.jpg', 'Pest Control Unit technician at a Melbourne property', {
+      ${mediaFrame('about.jpg', 'Pest Control Unit protecting a Melbourne home', {
         title: 'Melbourne owned and operated',
         text: 'Servicing metropolitan Melbourne 6 days a week'
-      })}
+      }, 'protection')}
     </div>
   </div>
 </section>
@@ -335,7 +352,7 @@ ${trustStrip()}
           'Stand behind the work with a warranty on eligible treatments'
         ])}
       </div>
-      ${mediaFrame('approach.jpg', 'Inspection of a Melbourne property subfloor')}
+      ${mediaFrame('approach.jpg', 'Inspection zones across a Melbourne property', null, 'house')}
     </div>
   </div>
 </section>
@@ -404,6 +421,29 @@ ${trustStrip()}
 
 <section class="section">
   <div class="container">
+    <div class="split media-last">
+      ${mediaFrame('treatment-zones.jpg', 'Areas of a property covered during a pest treatment', {
+        title: 'Inside and out',
+        text: 'Roof void to fence line on every full treatment'
+      }, 'house')}
+      <div>
+        ${sectionHead({ eyebrow: 'What We Cover', title: 'Every part of the property, not just the room you saw them in' })}
+        <p class="lead">Pests live in the spaces you never look at. A treatment that only covers the kitchen bench leaves the colony untouched, so we work through the whole building envelope.</p>
+        ${checkList([
+          'Roof void — rodents, possums, spiders and wasp nests',
+          'Wall cavities and voids — where cockroaches and ants shelter',
+          'Kitchen, bathroom and laundry — the warm, damp harbourage areas',
+          'Subfloor — termite activity, rodents and moisture problems',
+          'External perimeter — the barrier that keeps them outside',
+          'Eaves, weep holes, fence lines and garden beds'
+        ])}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
     ${sectionHead({ eyebrow: 'How It Works', title: 'What booking with us looks like', center: true })}
     ${stepsBlock(homeProcess, ['chat', 'calendar', 'spray', 'shield'])}
   </div>
@@ -441,7 +481,7 @@ ${trustStrip()}
       ${mediaFrame(`${s.slug}.jpg`, `${s.name} in Melbourne`, {
         title: 'Warranty available*',
         text: 'Free re-service if activity returns'
-      })}
+      }, s.slug === 'commercial-pest-control' ? 'commercial' : 'house')}
     </div>
   </div>
 </section>

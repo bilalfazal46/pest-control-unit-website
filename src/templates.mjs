@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { icon } from './icons.mjs';
+import { illustration } from './illustrations.mjs';
 import { site, services, generalFaqs } from './data.mjs';
 
 const IMG_DIR = path.join(process.cwd(), 'assets', 'img');
@@ -158,9 +159,9 @@ export const faqList = (faqs, openFirst = true) => `
       </details>`).join('')}
   </div>`;
 
-export const mediaFrame = (imgFile, alt, note) => `
+export const mediaFrame = (imgFile, alt, note, scene = 'protection') => `
   <div class="media-frame reveal">
-    ${icon('shield')}
+    ${illustration(scene)}
     <img src="assets/img/${imgFile}" alt="${alt}" loading="lazy"
          onerror="this.style.display='none'">
     ${note ? `<div class="media-note"><span class="mn-ico">${icon('checkCircle')}</span>

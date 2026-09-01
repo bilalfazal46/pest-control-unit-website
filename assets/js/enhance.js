@@ -55,6 +55,9 @@
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
+        // requestAnimationFrame is paused while the tab is hidden, which would
+        // leave the number frozen part way. Guarantee the final value.
+        setTimeout(function () { el.textContent = target + suffix; }, 2000);
       });
     }, { threshold: 0.4 });
     counters.forEach(function (el) { cio.observe(el); });

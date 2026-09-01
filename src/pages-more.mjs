@@ -370,10 +370,10 @@ ${trustStrip()}
           'Areas near waterways, parks and food precincts: consistent year round rodent activity'
         ])}
       </div>
-      ${mediaFrame('melbourne.jpg', 'Melbourne suburbs serviced by Pest Control Unit', {
+      ${mediaFrame('melbourne.jpg', 'Melbourne regions serviced by Pest Control Unit', {
         title: 'Melbourne wide service',
         text: '6 regions covered, 6 days a week'
-      })}
+      }, 'map')}
     </div>
   </div>
 </section>
