@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Pest Control Unit — enhancement layer
+   Custom dropdowns · richer motion · icon-led content blocks
+   Loaded after styles.css so these rules win.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CUSTOM SELECT — replaces the browser's white native dropdown panel
+   ========================================================================== */
+.select.is-enhanced{
+  position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;
+  margin:0;padding:0;border:0;clip:rect(0 0 0 0);
+}
+.cselect{position:relative;width:100%;font-family:var(--font-body)}
+.cselect-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 15px;border:1.5px solid var(--ink-200);border-radius:var(--r-md);
+  background:#fff;color:var(--ink-800);font-size:.98rem;text-align:left;cursor:pointer;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.cselect-btn:hover{border-color:var(--blue-300)}
+.cselect-btn:focus-visible{outline:none;border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(63,149,245,.15)}
+.cselect-btn .cs-chev{width:18px;height:18px;color:var(--ink-400);transition:transform .24s cubic-bezier(.4,0,.2,1);flex:none}
+.cselect.open .cselect-btn{border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(63,149,245,.15)}
+.cselect.open .cs-chev{transform:rotate(180deg)}
+.cselect-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.cselect-list{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:60;
+  list-style:none;margin:0;padding:6px;max-height:302px;overflow-y:auto;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--sh-lg);
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top center;
+  transition:opacity .2s ease,transform .24s cubic-bezier(.34,1.4,.5,1),visibility .2s;
+  scrollbar-width:thin;
+}
+.cselect.open .cselect-list{opacity:1;visibility:visible;transform:none}
+.cselect-opt{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;
+  font-size:.95rem;color:var(--ink-700);cursor:pointer;transition:background .14s ease,color .14s ease;
+}
+.cselect-opt .co-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-200);flex:none;transition:.16s ease}
+.cselect-opt:hover,.cselect-opt.active{background:var(--blue-50);color:var(--blue-600)}
+.cselect-opt:hover .co-dot,.cselect-opt.active .co-dot{background:var(--blue-400)}
+.cselect-opt[aria-selected="true"]{font-weight:600;color:var(--blue-600)}
+.cselect-opt[aria-selected="true"] .co-dot{background:var(--brand);box-shadow:0 0 0 3px rgba(15,111,209,.18)}
+.cselect-list{scrollbar-color:var(--ink-200) transparent}
+.cselect-list::-webkit-scrollbar{width:10px}
+.cselect-list::-webkit-scrollbar-track{background:transparent}
+.cselect-list::-webkit-scrollbar-thumb{background:var(--ink-200);border-radius:10px;border:3px solid transparent;background-clip:content-box}
+.cselect-list::-webkit-scrollbar-thumb:hover{background:var(--ink-300);background-clip:content-box}
+
+/* Dark glass variant — used on the hero card so the panel matches the hero */
+.cselect.on-dark .cselect-btn{
+  background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);color:#fff;
+  backdrop-filter:blur(6px);
+}
+.cselect.on-dark .cselect-btn:hover{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.13)}
+.cselect.on-dark .cs-chev{color:#9fc0e0}
+.cselect.on-dark.open .cselect-btn{border-color:var(--blue-300);box-shadow:0 0 0 4px rgba(127,186,255,.18)}
+.cselect.on-dark .cselect-list{
+  background:rgba(12,32,56,.97);border-color:rgba(255,255,255,.14);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7);backdrop-filter:blur(18px) saturate(160%);
+}
+.cselect.on-dark .cselect-opt{color:#c9dbec}
+.cselect.on-dark .cselect-opt .co-dot{background:rgba(255,255,255,.25)}
+.cselect.on-dark .cselect-opt:hover,
+.cselect.on-dark .cselect-opt.active{background:rgba(63,149,245,.22);color:#fff}
+.cselect.on-dark .cselect-opt[aria-selected="true"]{color:#fff}
+.cselect.on-dark .cselect-opt[aria-selected="true"] .co-dot{background:#28d17c;box-shadow:0 0 0 3px rgba(40,209,124,.25)}
+.cselect.on-dark .cselect-list{scrollbar-color:rgba(255,255,255,.28) transparent}
+.cselect.on-dark .cselect-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);background-clip:content-box}
+.cselect.on-dark .cselect-list::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.45);background-clip:content-box}
+.cselect-opt svg{width:17px;height:17px;flex:none;opacity:.75}
+
+/* ==========================================================================
+   2. MOTION — entrance, stagger, hover and micro-interaction
+   ========================================================================== */
+/* No will-change here on purpose: promoting every revealable element to its
+   own compositor layer tanks scroll performance on mid-range phones. */
+.reveal{opacity:0}
+.reveal[data-anim="up"]{transform:translateY(30px)}
+.reveal[data-anim="fade"]{transform:none}
+.reveal[data-anim="scale"]{transform:scale(.94)}
+.reveal[data-anim="left"]{transform:translateX(-36px)}
+.reveal[data-anim="right"]{transform:translateX(36px)}
+.reveal.in{
+  opacity:1;transform:none;
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+/* Hero entrance — plays on load, staggered */
+@keyframes heroUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes heroCard{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.hero-anim > *{opacity:0;animation:heroUp .85s cubic-bezier(.22,1,.36,1) forwards}
+.hero-anim > *:nth-child(1){animation-delay:.05s}
+.hero-anim > *:nth-child(2){animation-delay:.16s}
+.hero-anim > *:nth-child(3){animation-delay:.27s}
+.hero-anim > *:nth-child(4){animation-delay:.38s}
+.hero-anim > *:nth-child(5){animation-delay:.49s}
+.hero-card{opacity:0;animation:heroCard 1s cubic-bezier(.22,1,.36,1) .42s forwards}
+
+/* Floating accent behind the hero card */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-card{position:relative}
+.hero-card::before{
+  content:"";position:absolute;inset:-22px -18px auto auto;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(40,209,124,.35),transparent 70%);
+  filter:blur(6px);z-index:-1;animation:floatY 7s ease-in-out infinite;
+}
+
+/* Buttons — light sweep on hover */
+.btn-primary,.btn-call{position:relative;overflow:hidden}
+.btn-primary::after,.btn-call::after{
+  content:"";position:absolute;top:0;left:-120%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-18deg);transition:left .65s cubic-bezier(.22,1,.36,1);
+}
+.btn-primary:hover::after,.btn-call:hover::after{left:135%}
+
+/* Cards — icon reacts on hover */
+.card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease}
+.svc-ico,.sign-ico,.f-ico{transition:transform .35s cubic-bezier(.34,1.4,.5,1),background .3s ease,color .3s ease,border-color .3s ease}
+.card:hover .svc-ico{transform:translateY(-3px) rotate(-5deg) scale(1.06);background:var(--brand);border-color:var(--brand);color:#fff}
+.svc-card:hover h3{color:var(--blue-600)}
+.svc-card h3{transition:color .22s ease}
+.sign-card:hover .sign-ico{transform:scale(1.08) rotate(-4deg)}
+
+/* Trust strip + step icons */
+.trust-item .t-ico{transition:transform .35s cubic-bezier(.34,1.4,.5,1),background .3s ease,color .3s ease}
+.trust-item:hover .t-ico{transform:translateY(-4px) scale(1.07);background:var(--brand);color:#fff}
+
+/* FAQ open motion */
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq[open] .faq-body{animation:faqIn .3s ease}
+.faq summary{transition:background .2s ease,color .2s ease}
+.faq summary:hover{background:var(--blue-50);color:var(--blue-600)}
+
+/* Scroll progress bar */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--blue-400),var(--green-500));
+  box-shadow:0 0 12px rgba(15,111,209,.6);transition:width .1s linear;
+}
+
+/* Counters */
+.stat b[data-count]{font-variant-numeric:tabular-nums}
+
+/* Link + nav polish */
+.nav-link{position:relative}
+.nav-link::after{
+  content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;
+  background:var(--brand);transform:scaleX(0);transform-origin:right;transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+.nav-link:hover::after,.nav-link.is-active::after{transform:scaleX(1);transform-origin:left}
+.mega{transition:opacity .22s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility .22s}
+.has-menu:hover .mega,.has-menu:focus-within .mega{transform:translateY(0)}
+.mega a{transition:background .18s ease,transform .18s ease}
+.mega a:hover{transform:translateX(3px)}
+
+/* Choice tiles */
+.choice{transition:border-color .2s ease,background .2s ease,box-shadow .25s ease,transform .25s cubic-bezier(.34,1.4,.5,1)}
+.choice:hover{transform:translateY(-3px)}
+.choice.selected{transform:translateY(-2px)}
+
+/* ==========================================================================
+   3. NEW CONTENT BLOCKS — icon-led, less text-heavy
+   ========================================================================== */
+
+/* Quick fact tiles */
+.fact-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:32px}
+.fact{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-xs);
+}
+.fact .f-ico{
+  width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--blue-50),#fff);border:1px solid var(--blue-100);color:var(--brand);
+}
+.fact .f-ico svg{width:22px;height:22px}
+.fact b{display:block;font-family:var(--font-head);font-size:1.02rem;color:var(--ink-900);line-height:1.25}
+.fact span{font-size:.82rem;color:var(--muted)}
+.section-dark .fact{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.section-dark .fact b{color:#fff}
+.section-dark .fact .f-ico{background:rgba(63,149,245,.16);border-color:rgba(127,186,255,.25);color:var(--blue-300)}
+.page-hero .fact-row{margin-top:34px}
+.page-hero .fact{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.page-hero .fact b{color:#fff}
+.page-hero .fact span{color:#a8bed3}
+.page-hero .fact .f-ico{background:rgba(63,149,245,.2);border-color:rgba(127,186,255,.28);color:#9fc9ff}
+
+/* Signs / symptoms cards */
+.sign-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sign-card{
+  display:flex;gap:14px;align-items:flex-start;padding:18px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-xs);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease;
+}
+.sign-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:var(--blue-200)}
+.sign-ico{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--blue-50);color:var(--brand);
+}
+.sign-ico svg{width:20px;height:20px}
+.sign-card p{font-size:.94rem;color:var(--ink-600);line-height:1.6;margin:0}
+.section-soft .sign-card{background:#fff}
+.section-dark .sign-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+.section-dark .sign-card p{color:#b9c4d0}
+.section-dark .sign-ico{background:rgba(63,149,245,.18);color:var(--blue-300)}
+
+/* Step icons */
+.step-ico{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin:0 0 14px;
+  background:linear-gradient(150deg,var(--blue-50),#fff);border:1px solid var(--blue-100);color:var(--brand);
+}
+.step-ico svg{width:23px;height:23px}
+.section-dark .step-ico{background:rgba(63,149,245,.16);border-color:rgba(127,186,255,.22);color:var(--blue-300)}
+.step::before{font-size:1.6rem;position:absolute;top:22px;right:0;margin:0}
+.step{padding-top:26px}
+
+/* Pest icon band */
+.pest-band{
+  background:linear-gradient(180deg,var(--ink-900),#0d1a2b);
+  border-block:1px solid rgba(255,255,255,.07);padding:20px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.pb-track{display:flex;width:max-content;animation:pbScroll 46s linear infinite;animation-play-state:paused}
+.pest-band.in-view .pb-track{animation-play-state:running}
+.pest-band:hover .pb-track{animation-play-state:paused}
+.pb-set{display:flex;align-items:center;gap:14px;padding-right:14px}
+.pb-item{
+  display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  color:#c3d2e1;font-family:var(--font-head);font-weight:600;font-size:.92rem;white-space:nowrap;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+}
+.pb-item svg{width:20px;height:20px;color:var(--blue-300);transition:color .22s ease}
+.pb-item:hover{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateY(-2px)}
+.pb-item:hover svg{color:#fff}
+@keyframes pbScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Icon list — replaces plain paragraph runs in prose */
+.key-points{display:grid;gap:12px;margin:26px 0;padding:0;list-style:none}
+.key-points li{
+  display:flex;gap:13px;align-items:flex-start;padding:15px 17px;
+  background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--r-md);
+  font-size:.96rem;color:var(--ink-600);
+}
+.key-points svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:2px}
+
+/* Section divider flourish */
+.split .media-frame{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.split .media-frame:hover{transform:translateY(-6px)}
+
+/* ==========================================================================
+   4. Responsive + reduced motion
+   ========================================================================== */
+@media (max-width:760px){
+  .fact-row{grid-template-columns:1fr}
+  .sign-grid{grid-template-columns:1fr}
+  .step::before{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-anim > *,.hero-card{opacity:1;animation:none}
+  .pb-track{animation:none;width:100%;flex-wrap:wrap;justify-content:center}
+  .pb-set:last-child{display:none}
+  .pb-set{flex-wrap:wrap;justify-content:center}
+  .hero-card::before{animation:none}
+  .scroll-progress{display:none}
+}
+
+/* Server-side validation message ------------------------------------------ */
+.form-error{
+  margin:18px 0 0;padding:14px 16px;border-radius:var(--r-md);
+  background:#fdecea;border:1px solid #f5c6c2;color:#a11b12;
+  font-size:.94rem;font-weight:600;
+}
