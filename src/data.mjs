@@ -901,3 +901,80 @@ export const urgencyOptions = [
 ];
 
 export const sizeOptions = ['1–2 bedrooms', '3 bedrooms', '4 bedrooms', '5+ bedrooms', 'Commercial premises'];
+
+/* ---------- Trust content -------------------------------------------
+   What a brand new business can honestly show instead of reviews.
+   Everything here is a promise you control and can keep — no invented
+   customers. Fill in the blanks marked TODO with your real details.
+   ------------------------------------------------------------------- */
+export const guarantees = [
+  {
+    icon: 'money',
+    t: 'Fixed price, quoted before we start',
+    d: 'You get the full price in writing before any work begins. No call out fee, no "while I am here" add-ons, no invoice surprises. If the job turns out to be bigger than described, we stop and talk to you first.'
+  },
+  {
+    icon: 'checkCircle',
+    t: 'Warranty with a free re-service',
+    d: 'Eligible treatments carry a warranty period stated on your service report. If the covered pest comes back inside it, we come back and re-treat at no charge. You do not have to argue for it.'
+  },
+  {
+    icon: 'award',
+    t: 'Licensed technician, every job',
+    d: 'Your treatment is carried out by a licensed Victorian pest control technician — not a subcontractor, not an unlicensed spray hand. Ask to see the licence on the day and we will show you.'
+  },
+  {
+    icon: 'shield',
+    t: 'Fully insured, certificate on request',
+    d: 'We carry public liability insurance. Ask us for the certificate of currency before you book and we will email it to you — no hesitation, no excuses.'
+  },
+  {
+    icon: 'leaf',
+    t: 'Registered products, applied to label',
+    d: 'Everything we use is APVMA registered and applied strictly at label rates. We tell you what is being used, where it is going, and exactly how long to keep children and pets off treated surfaces.'
+  },
+  {
+    icon: 'clock',
+    t: 'We turn up in the window we promise',
+    d: 'A confirmed arrival window, a call when we are on the way, and no all day waiting. If we are running late you will hear it from us first, not wonder about it.'
+  }
+];
+
+/* How a cautious customer can verify us before booking — publishing this
+   is itself the trust signal. */
+export const verifySteps = [
+  {
+    icon: 'search',
+    t: 'Check the licence',
+    d: 'Ask for our pest control licence number and verify it. Any legitimate Victorian operator will hand it over without pausing.'
+  },
+  {
+    icon: 'doc',
+    t: 'Ask for the insurance certificate',
+    d: 'Request the certificate of currency for our public liability cover. It takes us one email to send and it protects you if anything goes wrong.'
+  },
+  {
+    icon: 'chat',
+    t: 'Call and ask hard questions',
+    d: 'What product are you using? Why that one? Is it safe around my dog? A technician who knows their job will answer plainly. Vague answers are your signal to hang up.'
+  },
+  {
+    icon: 'money',
+    t: 'Get the price in writing',
+    d: 'Before anything starts, get the quote in writing including what is and is not covered. We send ours by email or SMS so you have it on record.'
+  }
+];
+
+/* Honest first-customer offer. Set `active: false` to hide the section. */
+export const firstCustomerOffer = {
+  active: true,
+  eyebrow: 'Starting out, and saying so',
+  title: 'We are new — so we are competing on price and proof',
+  body: 'Pest Control Unit is newly trading in Melbourne. We have no review history yet, and we are not going to pretend otherwise by inventing one. What we can offer instead is a straight deal.',
+  points: [
+    'An honest, competitive price on your first job — ask when you call',
+    'The full treatment plan explained before we start, so you know what you are paying for',
+    'A written service report and warranty on eligible treatments, same as any established operator',
+    'If we do a good job, we will ask you for an honest Google review. If we do not, we would rather hear that directly and fix it.'
+  ]
+};

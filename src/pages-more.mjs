@@ -5,7 +5,8 @@
 import { icon, site, sectionHead, ctaBand, faqList, checkList, phoneBtn, mediaFrame, factRow, signCards, stepsBlock, pestBand } from './templates.mjs';
 import {
   services, regions, reviews, generalFaqs, posts,
-  propertyTypes, pestOptions, urgencyOptions, sizeOptions
+  propertyTypes, pestOptions, urgencyOptions, sizeOptions,
+  guarantees, verifySteps, firstCustomerOffer
 } from './data.mjs';
 import { pageHero, trustStrip, reviewCard, postCard } from './pages-core.mjs';
 
@@ -419,71 +420,125 @@ ${ctaBand({ title: 'Still have a question?', text: 'Call us — you will speak t
 /* ---------- REVIEWS ---------------------------------------------------- */
 export const reviewsPage = () => `
 ${pageHero({
-  title: 'Reviews &amp; Testimonials',
-  text: 'What Melbourne homeowners, renters and businesses say about working with Pest Control Unit.',
-  crumbs: [{ label: 'Reviews' }],
-  wide: true
+  title: reviews.length ? 'Reviews &amp; Testimonials' : 'Why you can trust us before the first review',
+  text: reviews.length
+    ? 'What Melbourne homeowners, renters and businesses say about working with Pest Control Unit.'
+    : 'We are a new business, so we will not show you testimonials we do not have. Here is what we put in writing instead — and how to check us out before you book.',
+  crumbs: [{ label: reviews.length ? 'Reviews' : 'Trust &amp; Guarantees' }],
+  wide: true,
+  extra: factRow([
+    { icon: 'award', value: 'Licensed', label: 'Victorian technician' },
+    { icon: 'shield', value: 'Insured', label: 'Certificate on request' },
+    { icon: 'checkCircle', value: 'Warranty', label: 'Free re-service' },
+    { icon: 'money', value: 'Fixed price', label: 'In writing, up front' }
+  ])
 })}
+
+${reviews.length ? `
+<section class="section">
+  <div class="container">
+    <div class="rating-summary reveal" style="margin-bottom:40px">
+      <span class="score">5.0</span>
+      <div>
+        <div class="stars">${icon('star').repeat(5)}</div>
+        <p class="small muted" style="margin-top:6px">Based on ${reviews.length} customer reviews across Melbourne</p>
+      </div>
+      <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
+    </div>
+    <div class="grid g-3">
+      ${reviews.map((r, i) => reviewCard(r, (i % 3) * 0.08)).join('')}
+    </div>
+  </div>
+</section>` : ''}
 
 <section class="section">
   <div class="container">
-    ${reviews.length ? `
-      <div class="rating-summary reveal" style="margin-bottom:40px">
-        <span class="score">5.0</span>
-        <div>
-          <div class="stars">${icon('star').repeat(5)}</div>
-          <p class="small muted" style="margin-top:6px">Based on ${reviews.length} customer reviews across Melbourne</p>
-        </div>
-        <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
-      </div>
-      <div class="grid g-3">
-        ${reviews.map((r, i) => reviewCard(r, (i % 3) * 0.08)).join('')}
-      </div>
-    ` : `
-      <div class="split narrow-media" style="align-items:center">
-        <div>
-          ${sectionHead({ eyebrow: 'Reviews', title: 'Our first reviews are on their way' })}
-          <p class="lead">We would rather show you nothing than show you invented testimonials. Every review published here will be a real one, written by a real Melbourne customer.</p>
-          <p class="lead">In the meantime, the fastest way to judge us is to call and ask. You will speak to the technician who would do the job — not a call centre — and you will get a fixed price before anything is booked.</p>
-          ${checkList([
-            'Licensed Victorian pest control technician',
-            'Fully insured for residential and commercial work',
-            'Fixed price agreed before any work starts',
-            'Warranty and free re-service on eligible treatments'
-          ])}
-          <div class="btn-row mt-32">
-            ${phoneBtn('btn btn-lg btn-call')}
-            <a class="btn btn-lg btn-outline" href="quote.html">Get a free quote${icon('arrow')}</a>
-          </div>
-        </div>
-        ${mediaFrame('reviews.jpg', 'Pest Control Unit protecting a Melbourne home', {
-          title: 'Been a customer?',
-          text: 'A Google review helps more than you think'
-        }, 'protection')}
-      </div>
-    `}
-  </div>
-</section>
-
-<section class="section section-soft">
-  <div class="container">
-    ${sectionHead({ eyebrow: 'Our Promise', title: 'The reasons customers call us back', center: true })}
+    ${sectionHead({
+      eyebrow: 'Our Guarantees',
+      title: 'Six promises we put in writing on every single job',
+      text: 'Reviews tell you what happened to someone else. These are what we commit to for you, before any money changes hands.',
+      center: true
+    })}
     <div class="grid g-3">
-      ${[
-        { i: 'clock', t: 'We turn up when we say', d: 'Confirmed appointment windows, a call when we are on the way, and no all day waiting.' },
-        { i: 'money', t: 'The price does not change', d: 'What we quote is what you pay. Any additional work is discussed and agreed first.' },
-        { i: 'checkCircle', t: 'We come back if we need to', d: 'Eligible treatments include a warranty period and a free re-service if activity returns.' }
-      ].map((c, n) => `
-        <div class="card reveal" data-delay="${n * 0.08}">
-          <span class="svc-ico">${icon(c.i)}</span>
-          <h3>${c.t}</h3>
-          <p style="color:var(--ink-500);margin-top:8px">${c.d}</p>
+      ${guarantees.map((g, i) => `
+        <div class="card reveal" data-delay="${(i % 3) * 0.08}">
+          <span class="svc-ico">${icon(g.icon)}</span>
+          <h3>${g.t}</h3>
+          <p style="color:var(--ink-500);margin-top:10px">${g.d}</p>
         </div>`).join('')}
     </div>
   </div>
 </section>
 
-${ctaBand({ title: 'Judge us on the job, not the page', text: 'Book a licensed Melbourne technician and see the difference a proper treatment makes.' })}
+<section class="section section-soft">
+  <div class="container">
+    <div class="split narrow-media">
+      <div>
+        ${sectionHead({
+          eyebrow: 'Check Us Out',
+          title: 'Do not take our word for it — here is how to verify us'
+        })}
+        <p class="lead">Most pest control websites ask you to trust a wall of five star quotes. We would rather hand you the checklist for vetting any operator, including us.</p>
+        ${signCards(verifySteps.map(v => `<strong>${v.t}.</strong> ${v.d}`))}
+      </div>
+      ${mediaFrame('trust.jpg', 'Licensed and insured pest control in Melbourne', {
+        title: 'Ask us for anything',
+        text: 'Licence, insurance, product details — all on request'
+      }, 'protection')}
+    </div>
+  </div>
+</section>
+
+${firstCustomerOffer.active ? `
+<section class="section">
+  <div class="container container-narrow">
+    <div class="cta-band reveal" style="background:linear-gradient(120deg,#12161a,#1b2126 60%,#0b3a66)">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow" style="color:var(--blue-300)">${firstCustomerOffer.eyebrow}</span>
+        <h2 style="color:#fff;max-width:24ch">${firstCustomerOffer.title}</h2>
+        <p style="color:#cfe0f1;margin-top:14px;max-width:62ch">${firstCustomerOffer.body}</p>
+        <ul class="check-list on-dark" style="margin-top:24px">
+          ${firstCustomerOffer.points.map(p => `<li>${icon('checkCircle')}<span>${p}</span></li>`).join('')}
+        </ul>
+        <div class="btn-row" style="margin-top:28px">
+          ${phoneBtn('btn btn-lg btn-call')}
+          <a class="btn btn-lg btn-ghost" href="quote.html">Get a free quote${icon('arrow')}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>` : ''}
+
+<section class="section section-soft">
+  <div class="container">
+    ${sectionHead({ eyebrow: 'What Happens', title: 'Exactly how a job runs, start to finish', center: true })}
+    ${stepsBlock([
+      { t: 'You call or send the survey', d: 'You describe what you are seeing. We give you an honest recommendation and a fixed price — including telling you if you do not need a treatment at all.' },
+      { t: 'We confirm a time window', d: 'A booking confirmation with an arrival window and a short preparation list, so nothing on the day is a surprise.' },
+      { t: 'We inspect, then treat', d: 'We walk the property, identify the species, show you what we found, and treat the source rather than the symptom.' },
+      { t: 'You get it in writing', d: 'A service report listing what was found, what was used, the warranty period, and what to do next. Then we ask for your honest feedback.' }
+    ], ['chat', 'calendar', 'search', 'doc'])}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow">
+    ${sectionHead({ eyebrow: 'Straight Answers', title: 'The questions people ask a business they have not used before', center: true })}
+    ${faqList([
+      { q: 'You have no reviews yet — why should I book you?', a: 'Fair question, and we would rather answer it than paper over it. You should book us because the price is fixed in writing before we start, the technician is licensed and insured, eligible treatments carry a warranty with a free re-service, and you can ask for our licence and insurance certificate before committing a cent. Judge us on what we will put in writing, and on how we answer the phone.' },
+      { q: 'How do I know the treatment is safe for my kids and pets?', a: 'Everything we use is APVMA registered and applied at label rates. On the day we tell you what product is going where, and how long to keep children and pets off treated surfaces — usually until it is dry. Tell us in advance about pregnancy, asthma, fish tanks, birds, chickens or edible gardens and we will adjust the plan around them.' },
+      { q: 'What if the pests come back?', a: 'If it is a covered pest inside the warranty period stated on your service report, we come back and re-treat at no charge. We will also tell you honestly when something falls outside that — for example a brand new infestation walking in from a neighbouring property or a renovation.' },
+      { q: 'Will the price change once you are here?', a: 'No. The quote is fixed for the job as described. If we arrive and the situation is materially different from what was described on the phone, we stop and discuss it with you before doing anything — you decide whether to proceed.' },
+      { q: 'Can I see your licence and insurance?', a: 'Yes, and we would rather you asked. Request the licence number and the certificate of currency for our public liability cover before you book, and we will send them through. Any operator who gets cagey about that is telling you something.' },
+      { q: 'How quickly can you get here?', a: 'Same day and next day appointments are kept open for urgent jobs like wasp nests, rodents and cockroach infestations. Standard bookings are usually within a few days, including early mornings and Saturdays.' }
+    ])}
+  </div>
+</section>
+
+${ctaBand({
+  title: 'Judge us on the job, not on a page of quotes',
+  text: 'Call and ask us anything — licence, insurance, products, price. If the answers do not satisfy you, do not book.'
+})}
 `;
 
 /* ---------- BLOG LIST -------------------------------------------------- */
