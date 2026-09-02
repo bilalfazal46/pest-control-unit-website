@@ -443,7 +443,7 @@ ${reviews.length ? `
         <div class="stars">${icon('star').repeat(5)}</div>
         <p class="small muted" style="margin-top:6px">Based on ${reviews.length} customer reviews across Melbourne</p>
       </div>
-      <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google}">Leave us a review${icon('arrow')}</a>
+      <a class="btn btn-outline" style="margin-left:auto" href="${site.social.google && site.social.google !== '#' ? site.social.google : 'contact.html'}">Leave us a review${icon('arrow')}</a>
     </div>
     <div class="grid g-3">
       ${reviews.map((r, i) => reviewCard(r, (i % 3) * 0.08)).join('')}
