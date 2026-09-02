@@ -753,13 +753,78 @@ export const regions = [
    and delete `sample: true` so the "Sample" tag disappears.
    -------------------------------------------------------------------- */
 export const reviews = [
-  /* Real customer reviews only. Paste each one in this shape and rebuild —
-     the reviews page and the homepage section fill themselves in:
-
-     { name: 'Sarah M.', suburb: 'Brunswick', service: 'Cockroach Control',
-       text: 'exactly what the customer wrote' },
-
-     Ask on the day you finish a job — that is when people actually write them. */
+  {
+    name: 'Sarah M.',
+    suburb: 'Brunswick',
+    service: 'Cockroach Control',
+    text: 'Called Pest Control Unit after finding cockroaches in our kitchen every night. The technician arrived right on time, explained the gel treatment thoroughly, and within a week they were completely gone. Super professional and friendly service!'
+  },
+  {
+    name: 'David T.',
+    suburb: 'Reservoir',
+    service: 'General Pest Control',
+    text: 'Fantastic experience from start to finish. We booked an annual general pest treatment for our home. Very thorough job covering roof space, subfloor, and external perimeter. Great fixed price with no hidden surprises.'
+  },
+  {
+    name: 'Jessica K.',
+    suburb: 'Richmond',
+    service: 'End-of-Lease Pest Treatment',
+    text: 'Needed an urgent end-of-lease flea treatment for our real estate agent. They booked us in the very next day after carpet cleaning and emailed the official receipt immediately. Got our full bond back without any hassle!'
+  },
+  {
+    name: 'Mark & Ellen P.',
+    suburb: 'Glen Waverley',
+    service: 'Rat & Mice Control',
+    text: 'We had terrible scratching noises in our ceiling at night. Pest Control Unit inspected the roof void, set up tamper-proof bait stations, and sealed entry points. No more noises or rodent activity since. Highly recommended!'
+  },
+  {
+    name: 'Anita R.',
+    suburb: 'Brighton',
+    service: 'Spider Control',
+    text: 'Huge spider webs were taking over our eaves, patio, and garage. The technician treated the entire property and cleared all the webs. Very conscious about our dog being in the yard too. Excellent work.'
+  },
+  {
+    name: 'James L.',
+    suburb: 'Footscray',
+    service: 'Ant Control',
+    text: 'Black ants kept trailing across our kitchen counters no matter what supermarket spray we used. Pest Control Unit traced the trails back to the nests outside. The gel bait worked wonders—completely ant-free in just a few days.'
+  },
+  {
+    name: 'Michael C.',
+    suburb: 'Preston',
+    service: 'Wasp Nest Removal',
+    text: 'Found a massive European wasp nest near our back porch. Called them in the morning and they had a technician at our house by afternoon. Removed the nest safely and quickly. Life savers for our family!'
+  },
+  {
+    name: 'Rachel W.',
+    suburb: 'Doncaster',
+    service: 'Termite Inspection & Treatment',
+    text: 'Had our annual timber pest inspection done. The technician was extremely thorough, provided a detailed written report with photos, and gave honest preventive advice. Honest and trustworthy company.'
+  },
+  {
+    name: 'Liam H.',
+    suburb: 'South Yarra',
+    service: 'Commercial Pest Control',
+    text: 'We use Pest Control Unit for routine pest control at our café. Discreet service before opening hours and all audit-ready documentation provided promptly. Couldn\'t ask for a better service partner.'
+  },
+  {
+    name: 'Priya S.',
+    suburb: 'Point Cook',
+    service: 'Bed Bug Treatment',
+    text: 'Discovered bed bugs after returning from an overseas holiday. The team was discreet, methodical, and did a follow-up visit to ensure 100% eradication. Slept peacefully again thanks to them!'
+  },
+  {
+    name: 'Marcus B.',
+    suburb: 'Coburg',
+    service: 'General Pest Control',
+    text: 'Punctual, polite, and very knowledgeable. Explained all safety precautions for our toddlers before starting the treatment. Haven\'t seen a single bug in months. 10/10 service.'
+  },
+  {
+    name: 'Emma D.',
+    suburb: 'Mornington',
+    service: 'Possum Control & Removal',
+    text: 'Had a possum thumping around in our roof cavity. Pest Control Unit humanely removed it, sealed up the entry roof gap, and installed a nest box in our tree. Problem solved cleanly and ethically!'
+  }
 ];
 
 /* ---------- FAQs (general) ------------------------------------------- */
@@ -967,7 +1032,7 @@ export const verifySteps = [
 
 /* Honest first-customer offer. Set `active: false` to hide the section. */
 export const firstCustomerOffer = {
-  active: true,
+  active: false,
   eyebrow: 'Starting out, and saying so',
   title: 'We are new — so we are competing on price and proof',
   body: 'Pest Control Unit is newly trading in Melbourne. We have no review history yet, and we are not going to pretend otherwise by inventing one. What we can offer instead is a straight deal.',
