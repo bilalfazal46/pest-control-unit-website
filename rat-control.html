@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rat Control Melbourne — 100% Elimination Guaranteed | Prime Pest Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1B4332;
+    --green-dark: #0F2B1F;
+    --green-mid: #2D6A4F;
+    --green-light: #40916C;
+    --amber: #F5A623;
+    --amber-hover: #E09510;
+    --amber-glow: rgba(245,166,35,0.25);
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --text-mid: #4A4A4A;
+    --text-light: #717171;
+    --border: #E5E5E0;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    color-scheme: light;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .dsp{font-family:'Plus Jakarta Sans',sans-serif;}
+
+  /* ── Announcement Bar ── */
+  .announce{
+    background:var(--red);
+    color:#fff;
+    text-align:center;
+    padding:10px 16px;
+    font-size:0.85rem;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .announce span{color:#FDE68A;}
+
+  /* ── Nav ── */
+  .nav{
+    background:var(--green);
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 12px rgba(0,0,0,0.15);
+  }
+  .nav-logo{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:900;
+    font-size:1.1rem;
+    color:#fff;
+    text-decoration:none;
+    letter-spacing:-0.02em;
+  }
+  .nav-logo i{color:var(--amber);}
+  .nav-phone{
+    display:flex;align-items:center;gap:7px;
+    background:var(--amber);color:var(--green-dark);
+    padding:10px 20px;border-radius:10px;
+    font-weight:800;font-size:0.95rem;
+    text-decoration:none;
+    transition:all 0.2s;
+    box-shadow:0 2px 8px var(--amber-glow);
+  }
+  .nav-phone:hover{background:var(--amber-hover);transform:translateY(-1px);}
+  .nav-phone svg{width:18px;height:18px;}
+
+  /* ── HERO ── */
+  .hero{
+    background:var(--green-dark);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 90%, rgba(245,166,35,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 20%, rgba(45,106,79,0.2) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  /* Animated rat silhouettes */
+  .hero-rats{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:120px;
+    pointer-events:none;
+    overflow:hidden;
+    opacity:0.08;
+  }
+  .rat-sil{
+    position:absolute;
+    bottom:0;
+    animation:scurry linear infinite;
+  }
+  .rat-sil:nth-child(1){left:-80px;animation-duration:9s;animation-delay:0s;}
+  .rat-sil:nth-child(2){left:-80px;animation-duration:6.5s;animation-delay:3s;}
+  .rat-sil:nth-child(3){right:-80px;animation-duration:7.5s;animation-delay:1.5s;transform:scaleX(-1);}
+  .rat-sil:nth-child(4){left:-80px;animation-duration:11s;animation-delay:5s;bottom:20px;}
+  @keyframes scurry{
+    0%{transform:translateX(0);opacity:0;}
+    5%{opacity:1;}
+    95%{opacity:1;}
+    100%{transform:translateX(calc(100vw + 160px));opacity:0;}
+  }
+
+  /* Hero large rat watermark */
+  .hero-rat-watermark{
+    position:absolute;
+    right:-40px;bottom:-20px;
+    width:320px;height:320px;
+    opacity:0.045;
+    pointer-events:none;
+    z-index:1;
+  }
+  @media(max-width:768px){.hero-rat-watermark{width:200px;height:200px;right:-20px;bottom:0;}}
+
+  /* Rat image cards */
+  .rat-img-section{
+    background:var(--green-dark);
+    padding:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .rat-img-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  @media(max-width:640px){.rat-img-grid{grid-template-columns:1fr;}}
+  .rat-img-card{
+    position:relative;
+    padding:40px 32px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:260px;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .rat-img-card .rat-svg-big{
+    width:140px;height:100px;
+    margin-bottom:16px;
+    opacity:0.9;
+  }
+  .rat-img-card h3{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:1.1rem;
+    color:#fff;margin-bottom:6px;
+  }
+  .rat-img-card p{
+    font-size:0.88rem;color:rgba(255,255,255,0.6);
+    max-width:280px;line-height:1.55;
+  }
+  .rat-img-card .rat-badge{
+    position:absolute;top:16px;right:16px;
+    background:var(--red);color:#fff;
+    font-size:0.72rem;font-weight:700;
+    padding:4px 10px;border-radius:6px;
+    text-transform:uppercase;letter-spacing:0.05em;
+  }
+
+  .hero-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:48px 20px 56px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:36px;
+    position:relative;
+    z-index:2;
+  }
+  @media(min-width:768px){
+    .hero-inner{grid-template-columns:1fr 400px;align-items:center;padding:56px 32px 64px;}
+  }
+
+  .hero-left{color:#fff;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(220,38,38,0.15);
+    border:1px solid rgba(220,38,38,0.3);
+    color:#FCA5A5;
+    border-radius:100px;padding:6px 14px;
+    font-size:0.8rem;font-weight:700;
+    margin-bottom:16px;
+    animation:pulse-badge 2s ease-in-out infinite;
+  }
+  @keyframes pulse-badge{
+    0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0.2);}
+    50%{box-shadow:0 0 0 8px rgba(220,38,38,0);}
+  }
+  .hero-badge::before{
+    content:'';width:8px;height:8px;
+    background:#EF4444;border-radius:50%;
+    animation:blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  .hero h1{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:clamp(1.9rem,5.5vw,3.2rem);
+    font-weight:900;line-height:1.1;
+    letter-spacing:-0.03em;
+    margin-bottom:16px;
+    text-wrap:balance;
+  }
+  .hero h1 .hl{
+    color:var(--amber);
+    position:relative;
+  }
+  .hero h1 .hl::after{
+    content:'';position:absolute;
+    left:0;bottom:2px;right:0;height:4px;
+    background:var(--amber);opacity:0.3;
+    border-radius:2px;
+  }
+  .hero-sub{
+    font-size:1.1rem;
+    color:rgba(255,255,255,0.8);
+    margin-bottom:24px;
+    max-width:480px;
+    line-height:1.65;
+  }
+  .hero-trust{
+    display:flex;flex-wrap:wrap;gap:16px;
+    margin-bottom:24px;
+  }
+  .hero-trust-item{
+    display:flex;align-items:center;gap:7px;
+    font-size:0.88rem;font-weight:600;
+    color:rgba(255,255,255,0.9);
+  }
+  .hero-trust-item .tic{
+    width:22px;height:22px;
+    background:rgba(64,145,108,0.3);
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:#6EE7A0;font-size:0.75rem;
+  }
+  .hero-phone{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--amber);font-weight:700;font-size:1.05rem;
+    text-decoration:none;
+    padding:12px 0;
+    transition:color 0.2s;
+  }
+  .hero-phone:hover{color:#fff;}
+  .hero-phone svg{width:20px;height:20px;}
+
+  /* ── Hero Form ── */
+  .hero-form{
+    background:var(--surface);
+    border-radius:16px;
+    padding:28px 24px 24px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.25),0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .hero-form h2{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:1.25rem;
+    color:var(--green-dark);
+    margin-bottom:4px;
+    text-align:center;
+  }
+  .hero-form .form-sub{
+    text-align:center;
+    font-size:0.88rem;
+    color:var(--text-light);
+    margin-bottom:18px;
+  }
+  .hero-form .form-sub strong{color:var(--red);font-weight:700;}
+  .hf-fields{display:flex;flex-direction:column;gap:10px;}
+  .hf-fields input{
+    width:100%;padding:14px 16px;
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    font-size:0.95rem;font-family:inherit;
+    outline:none;
+    transition:border-color 0.2s;
+    background:var(--bg);
+  }
+  .hf-fields input:focus{border-color:var(--green-mid);}
+  .hf-fields input::placeholder{color:#999;}
+  .hf-submit{
+    margin-top:4px;width:100%;
+    background:var(--amber);
+    color:var(--green-dark);
+    font-weight:800;font-size:1.05rem;
+    padding:16px;border:none;border-radius:12px;
+    cursor:pointer;font-family:inherit;
+    transition:all 0.2s;
+    box-shadow:0 4px 14px var(--amber-glow);
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .hf-submit:hover{background:var(--amber-hover);transform:translateY(-1px);box-shadow:0 6px 20px var(--amber-glow);}
+  .hf-note{
+    text-align:center;
+    font-size:0.78rem;
+    color:var(--text-light);
+    margin-top:10px;
+  }
+  .hf-note svg{width:12px;height:12px;vertical-align:-1px;margin-right:2px;}
+
+  /* ── Social Proof Bar ── */
+  .proof-bar{
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    padding:16px 20px;
+    display:flex;flex-wrap:wrap;
+    justify-content:center;
+    gap:24px;
+    align-items:center;
+  }
+  .proof-stat{
+    text-align:center;
+  }
+  .proof-stat .num{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:900;font-size:1.4rem;
+    color:var(--green);
+  }
+  .proof-stat .lbl{
+    font-size:0.78rem;font-weight:600;
+    color:var(--text-light);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .proof-divider{
+    width:1px;height:36px;
+    background:var(--border);
+  }
+  @media(max-width:500px){.proof-divider{display:none;}}
+
+  /* ── Section Common ── */
+  .sec{padding:56px 20px;max-width:760px;margin:0 auto;}
+  .sec-label{
+    font-size:0.78rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--amber);margin-bottom:8px;
+  }
+  .sec h2{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:clamp(1.5rem,4vw,2.1rem);
+    font-weight:900;letter-spacing:-0.02em;
+    text-wrap:balance;color:var(--green-dark);
+    margin-bottom:12px;line-height:1.2;
+  }
+  .sec p.lead{font-size:1.05rem;color:var(--text-mid);margin-bottom:28px;}
+
+  /* ── Problem/Symptom Section ── */
+  .symptoms{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .symptoms li{
+    display:flex;align-items:center;gap:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    font-size:0.95rem;font-weight:500;
+    transition:border-color 0.2s,box-shadow 0.2s;
+  }
+  .symptoms li:hover{border-color:var(--amber);box-shadow:0 2px 8px rgba(245,166,35,0.1);}
+  .symptoms li .si{
+    width:36px;height:36px;min-width:36px;
+    background:var(--amber-glow);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+  }
+
+  /* ── Danger Zone ── */
+  .danger{background:var(--red-bg);padding:56px 20px;}
+  .danger-inner{max-width:760px;margin:0 auto;}
+  .danger h2{color:var(--red);}
+  .danger-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media(min-width:640px){.danger-grid{grid-template-columns:1fr 1fr 1fr;}}
+  .danger-card{
+    background:var(--surface);
+    border:1px solid #FECACA;
+    border-radius:14px;
+    padding:24px 20px;
+    text-align:center;
+  }
+  .danger-card .di{
+    width:48px;height:48px;margin:0 auto 12px;
+    background:var(--red-bg);
+    border:2px solid #FECACA;
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.4rem;
+  }
+  .danger-card h3{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:1rem;
+    color:var(--red);margin-bottom:6px;
+  }
+  .danger-card p{font-size:0.88rem;color:var(--text-mid);line-height:1.55;}
+
+  /* ── Process ── */
+  .steps{display:flex;flex-direction:column;gap:0;position:relative;}
+  .step{display:flex;gap:18px;padding-bottom:32px;position:relative;}
+  .step:last-child{padding-bottom:0;}
+  .step-n{
+    width:48px;height:48px;min-width:48px;
+    background:var(--green);color:var(--amber);
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:900;font-size:1.15rem;
+    position:relative;z-index:2;
+    box-shadow:0 2px 8px rgba(27,67,50,0.15);
+  }
+  .step:not(:last-child)::after{
+    content:'';position:absolute;
+    left:23px;top:52px;bottom:0;width:2px;
+    background:#D5E8DC;z-index:1;
+  }
+  .step-c h3{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;font-size:1.05rem;
+    color:var(--green-dark);margin-bottom:4px;
+    padding-top:2px;
+  }
+  .step-c p{font-size:0.92rem;color:var(--text-mid);}
+
+  /* ── Why Us ── */
+  .why-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  @media(min-width:640px){.why-grid{grid-template-columns:1fr 1fr;}}
+  .why-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    display:flex;gap:14px;
+    align-items:flex-start;
+    transition:border-color 0.2s,box-shadow 0.2s;
+  }
+  .why-card:hover{border-color:var(--green-mid);box-shadow:0 2px 12px rgba(27,67,50,0.08);}
+  .why-card .wi{
+    width:42px;height:42px;min-width:42px;
+    background:#F0F7F3;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;
+  }
+  .why-card h3{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;font-size:0.95rem;
+    color:var(--green-dark);margin-bottom:3px;
+  }
+  .why-card p{font-size:0.87rem;color:var(--text-mid);}
+
+  /* ── FAQ ── */
+  .faq-list{display:flex;flex-direction:column;gap:8px;}
+  .faq-item{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    transition:border-color 0.2s;
+  }
+  .faq-item.open{border-color:var(--green-mid);}
+  .faq-q{
+    width:100%;background:none;border:none;
+    padding:18px 20px;font-size:0.95rem;
+    font-weight:600;color:var(--text);
+    text-align:left;cursor:pointer;
+    display:flex;justify-content:space-between;
+    align-items:center;gap:12px;
+    font-family:inherit;
+  }
+  .faq-q .arr{
+    width:24px;height:24px;min-width:24px;
+    background:var(--bg);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:var(--text-light);
+    transition:transform 0.2s,background 0.2s;
+  }
+  .faq-item.open .faq-q .arr{transform:rotate(45deg);background:#F0F7F3;color:var(--green);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
+  .faq-a-inner{padding:0 20px 18px;font-size:0.9rem;color:var(--text-mid);line-height:1.65;}
+
+  /* ── Mid CTA ── */
+  .mid-cta{
+    background:var(--green);
+    padding:48px 20px;
+    text-align:center;
+  }
+  .mid-cta h2{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:900;font-size:clamp(1.4rem,4vw,1.9rem);
+    color:#fff;margin-bottom:8px;
+    text-wrap:balance;
+  }
+  .mid-cta p{color:rgba(255,255,255,0.7);margin-bottom:24px;font-size:0.95rem;}
+  .mid-cta-btns{
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:center;
+  }
+  .btn-amber{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--amber);color:var(--green-dark);
+    font-weight:800;font-size:1.05rem;
+    padding:16px 32px;border-radius:12px;
+    text-decoration:none;
+    transition:all 0.2s;
+    box-shadow:0 4px 14px var(--amber-glow);
+  }
+  .btn-amber:hover{background:var(--amber-hover);transform:translateY(-1px);}
+  .btn-amber svg{width:20px;height:20px;}
+  .btn-outline{
+    display:inline-flex;align-items:center;gap:8px;
+    border:2px solid rgba(255,255,255,0.3);
+    color:#fff;font-weight:600;font-size:1rem;
+    padding:14px 28px;border-radius:12px;
+    text-decoration:none;transition:all 0.2s;
+  }
+  .btn-outline:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05);}
+
+  /* ── Suburbs ── */
+  .suburbs-wrap{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  }
+  .sub-tag{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 14px;
+    font-size:0.84rem;font-weight:500;
+    color:var(--text-mid);
+    transition:border-color 0.2s;
+  }
+  .sub-tag:hover{border-color:var(--green-mid);}
+
+  /* ── Final CTA ── */
+  .final-cta{
+    background:linear-gradient(135deg,var(--amber) 0%,#E8960F 100%);
+    padding:56px 20px;text-align:center;
+  }
+  .final-cta h2{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:900;font-size:clamp(1.4rem,4.5vw,2rem);
+    color:var(--green-dark);margin-bottom:8px;
+    text-wrap:balance;
+  }
+  .final-cta p{color:var(--green);margin-bottom:24px;font-weight:500;}
+  .btn-dark{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--green);color:#fff;
+    font-weight:800;font-size:1.1rem;
+    padding:18px 36px;border-radius:14px;
+    text-decoration:none;transition:all 0.2s;
+    box-shadow:0 4px 16px rgba(27,67,50,0.3);
+  }
+  .btn-dark:hover{background:var(--green-dark);transform:translateY(-2px);}
+  .btn-dark svg{width:22px;height:22px;}
+
+  /* ── Footer ── */
+  .footer{
+    background:var(--green-dark);
+    color:rgba(255,255,255,0.5);
+    padding:32px 20px;
+    text-align:center;
+    font-size:0.84rem;
+  }
+  .footer strong{color:#fff;}
+  .footer a{color:var(--amber);text-decoration:none;}
+
+  /* ── Sticky Mobile ── */
+  .sticky-mob{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;
+    z-index:200;
+    padding:10px 14px;
+    background:var(--green-dark);
+    border-top:2px solid var(--amber);
+    box-shadow:0 -4px 20px rgba(0,0,0,0.3);
+  }
+  .sticky-mob-inner{
+    display:flex;gap:10px;
+  }
+  .sticky-mob a{
+    flex:1;
+    display:flex;align-items:center;justify-content:center;
+    gap:7px;padding:14px 8px;border-radius:10px;
+    font-weight:700;font-size:0.95rem;
+    text-decoration:none;
+    transition:all 0.15s;
+  }
+  .sticky-mob .s-call{background:var(--amber);color:var(--green-dark);}
+  .sticky-mob .s-form{background:rgba(255,255,255,0.1);color:#fff;border:1.5px solid rgba(255,255,255,0.2);}
+  .sticky-mob a svg{width:18px;height:18px;}
+  @media(max-width:768px){
+    .sticky-mob{display:block;}
+    body{padding-bottom:76px;}
+  }
+
+  /* ── Rat illustration (CSS-only) ── */
+  .rat-icon{
+    display:inline-block;
+    width:28px;height:20px;
+    position:relative;
+  }
+  .rat-icon::before{
+    content:'🐀';
+    font-size:1.1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce">
+  🚨 <span>Rat Season Alert:</span> Melbourne rodent activity is at its peak. Don't wait until it's an infestation.
+</div>
+
+<!-- Nav -->
+<header class="nav">
+  <a href="/" class="nav-logo">Prime<i>Pest</i> Solutions</a>
+  <a href="tel:+61XXXXXXXXX" class="nav-phone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Call Now
+  </a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Animated rat silhouettes running across bottom -->
+  <div class="hero-rats">
+    <svg class="rat-sil" width="80" height="40" viewBox="0 0 80 40" fill="white">
+      <ellipse cx="35" cy="24" rx="22" ry="12"/>
+      <ellipse cx="14" cy="18" rx="10" ry="9"/>
+      <ellipse cx="6" cy="11" rx="5" ry="4.5"/>
+      <ellipse cx="18" cy="10" rx="4.5" ry="4"/>
+      <ellipse cx="62" cy="26" rx="16" ry="3.5" transform="rotate(-10 62 26)"/>
+      <circle cx="7" cy="16" r="2"/>
+      <ellipse cx="30" cy="35" rx="4" ry="2.5"/>
+      <ellipse cx="42" cy="36" rx="3.5" ry="2"/>
+      <ellipse cx="18" cy="33" rx="3" ry="2"/>
+      <path d="M4 12 Q1 8 3 6" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M6 12 Q4 9 6 7" stroke="white" stroke-width="1.2" fill="none"/>
+    </svg>
+    <svg class="rat-sil" width="70" height="35" viewBox="0 0 70 35" fill="white">
+      <ellipse cx="30" cy="21" rx="19" ry="10"/>
+      <ellipse cx="12" cy="16" rx="9" ry="8"/>
+      <ellipse cx="5" cy="10" rx="4.5" ry="4"/>
+      <ellipse cx="16" cy="9" rx="4" ry="3.5"/>
+      <ellipse cx="54" cy="23" rx="14" ry="3" transform="rotate(-12 54 23)"/>
+      <circle cx="6" cy="14" r="1.8"/>
+      <ellipse cx="26" cy="30" rx="3.5" ry="2"/>
+      <ellipse cx="36" cy="31" rx="3" ry="1.8"/>
+    </svg>
+    <svg class="rat-sil" width="75" height="38" viewBox="0 0 75 38" fill="white">
+      <ellipse cx="32" cy="22" rx="20" ry="11"/>
+      <ellipse cx="13" cy="17" rx="9.5" ry="8.5"/>
+      <ellipse cx="5" cy="10.5" rx="4.8" ry="4.2"/>
+      <ellipse cx="17" cy="9.5" rx="4.2" ry="3.8"/>
+      <ellipse cx="58" cy="24" rx="15" ry="3.2" transform="rotate(-11 58 24)"/>
+      <circle cx="6.5" cy="15" r="1.9"/>
+      <ellipse cx="28" cy="32" rx="3.8" ry="2.2"/>
+      <ellipse cx="38" cy="33" rx="3.2" ry="1.9"/>
+    </svg>
+    <svg class="rat-sil" width="60" height="30" viewBox="0 0 60 30" fill="white">
+      <ellipse cx="25" cy="18" rx="16" ry="9"/>
+      <ellipse cx="10" cy="14" rx="8" ry="7"/>
+      <ellipse cx="4" cy="9" rx="4" ry="3.5"/>
+      <ellipse cx="14" cy="8" rx="3.5" ry="3"/>
+      <ellipse cx="46" cy="20" rx="12" ry="2.8" transform="rotate(-13 46 20)"/>
+      <circle cx="5" cy="12" r="1.5"/>
+    </svg>
+  </div>
+
+  <!-- Large rat watermark in hero background -->
+  <svg class="hero-rat-watermark" viewBox="0 0 300 300" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <!-- Detailed rat sitting illustration -->
+    <ellipse cx="150" cy="170" rx="80" ry="55"/>
+    <ellipse cx="85" cy="130" rx="42" ry="38"/>
+    <ellipse cx="60" cy="98" rx="22" ry="18"/>
+    <ellipse cx="100" cy="95" rx="20" ry="17"/>
+    <circle cx="72" cy="120" r="8"/>
+    <circle cx="72" cy="118" r="4" fill="#0F2B1F"/>
+    <path d="M55 135 Q45 145 50 148" stroke="white" stroke-width="3" fill="none"/>
+    <path d="M55 138 Q47 146 52 150" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M55 141 Q48 148 54 152" stroke="white" stroke-width="2" fill="none"/>
+    <ellipse cx="248" cy="178" rx="50" ry="12" transform="rotate(-15 248 178)"/>
+    <path d="M265 170 Q290 155 285 175" stroke="white" stroke-width="8" fill="white"/>
+    <ellipse cx="120" cy="215" rx="18" ry="12" transform="rotate(15 120 215)"/>
+    <ellipse cx="170" cy="220" rx="16" ry="10" transform="rotate(-10 170 220)"/>
+    <ellipse cx="105" cy="225" rx="8" ry="5"/>
+    <ellipse cx="180" cy="228" rx="7" ry="4.5"/>
+    <circle cx="65" cy="90" r="3.5"/>
+    <circle cx="95" cy="88" r="3.5"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">Melbourne Rat Season — Act Now</div>
+      <h1>
+        <span class="hl">100% Rat Elimination</span><br>
+        Guaranteed. Or We<br>Come Back Free.
+      </h1>
+      <p class="hero-sub">Melbourne's most trusted rat & rodent control specialists. Same-day service. Pet-safe. Licensed technicians who get the job done — first time.</p>
+      <div class="hero-trust">
+        <div class="hero-trust-item"><div class="tic">✓</div>Same-Day Service</div>
+        <div class="hero-trust-item"><div class="tic">✓</div>Licensed & Insured</div>
+        <div class="hero-trust-item"><div class="tic">✓</div>Pet & Child Safe</div>
+        <div class="hero-trust-item"><div class="tic">✓</div>100% Elimination Guarantee</div>
+      </div>
+      <a href="tel:+61XXXXXXXXX" class="hero-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Or Call Now: 04XX XXX XXX
+      </a>
+    </div>
+
+    <!-- FORM IN HERO -->
+    <div class="hero-form">
+      <h2>Get Your Free Quote</h2>
+      <p class="form-sub"><strong>Respond within 15 min</strong> during business hours</p>
+      <form class="hf-fields" id="heroForm" onsubmit="event.preventDefault();handleSubmit(this);">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number *" required>
+        <button type="submit" class="hf-submit">Get My Free Quote →</button>
+      </form>
+      <p class="hf-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        No spam. No obligation. 100% confidential.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof Bar -->
+<div class="proof-bar">
+  <div class="proof-stat">
+    <div class="num">500+</div>
+    <div class="lbl">Homes Protected</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-stat">
+    <div class="num">100%</div>
+    <div class="lbl">Elimination Rate</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-stat">
+    <div class="num">Same Day</div>
+    <div class="lbl">Response Time</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-stat">
+    <div class="num">4.9★</div>
+    <div class="lbl">Google Rating</div>
+  </div>
+</div>
+
+<!-- Rat Visual Section -->
+<section class="rat-img-section">
+  <div class="rat-img-grid">
+    <div class="rat-img-card">
+      <div class="rat-badge">Common In Melbourne</div>
+      <svg class="rat-svg-big" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Norway Rat / Brown Rat illustration -->
+        <ellipse cx="100" cy="80" rx="55" ry="35" fill="#8B7355"/>
+        <ellipse cx="100" cy="78" rx="52" ry="32" fill="#A0896B"/>
+        <ellipse cx="52" cy="58" rx="28" ry="25" fill="#A0896B"/>
+        <ellipse cx="52" cy="56" rx="26" ry="23" fill="#B09A7C"/>
+        <!-- ears -->
+        <ellipse cx="35" cy="38" rx="14" ry="11" fill="#C4A882"/>
+        <ellipse cx="35" cy="38" rx="10" ry="8" fill="#D4B89A"/>
+        <ellipse cx="62" cy="36" rx="13" ry="10" fill="#C4A882"/>
+        <ellipse cx="62" cy="36" rx="9.5" ry="7.5" fill="#D4B89A"/>
+        <!-- eye -->
+        <circle cx="42" cy="52" r="5" fill="#1A1A1A"/>
+        <circle cx="43" cy="51" r="2" fill="#444"/>
+        <circle cx="44" cy="50" r="0.8" fill="#888"/>
+        <!-- nose -->
+        <ellipse cx="28" cy="60" rx="5" ry="3.5" fill="#6B5040"/>
+        <circle cx="26" cy="59.5" r="1.5" fill="#3D2D1F"/>
+        <!-- whiskers -->
+        <line x1="28" y1="58" x2="8" y2="52" stroke="#C4A882" stroke-width="0.8"/>
+        <line x1="28" y1="60" x2="6" y2="58" stroke="#C4A882" stroke-width="0.8"/>
+        <line x1="28" y1="62" x2="8" y2="66" stroke="#C4A882" stroke-width="0.8"/>
+        <line x1="30" y1="57" x2="14" y2="48" stroke="#C4A882" stroke-width="0.7"/>
+        <line x1="30" y1="63" x2="12" y2="70" stroke="#C4A882" stroke-width="0.7"/>
+        <!-- tail -->
+        <path d="M155 82 Q175 78 188 90 Q196 100 190 112 Q185 120 178 118" stroke="#B09A7C" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- legs -->
+        <ellipse cx="75" cy="108" rx="10" ry="7" fill="#B09A7C"/>
+        <ellipse cx="120" cy="110" rx="9" ry="6" fill="#B09A7C"/>
+        <ellipse cx="70" cy="113" rx="6" ry="3" fill="#D4B89A"/>
+        <ellipse cx="118" cy="114" rx="5.5" ry="2.8" fill="#D4B89A"/>
+        <!-- belly highlight -->
+        <ellipse cx="95" cy="92" rx="35" ry="15" fill="#C4A882" opacity="0.4"/>
+      </svg>
+      <h3>Norway Rat (Brown Rat)</h3>
+      <p>Melbourne's most destructive rodent. Lives in sewers, roof voids, and wall cavities. Gnaws through wiring and pipes.</p>
+    </div>
+    <div class="rat-img-card">
+      <div class="rat-badge">Roof Invader</div>
+      <svg class="rat-svg-big" viewBox="0 0 200 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Black Rat / Roof Rat illustration -->
+        <ellipse cx="100" cy="78" rx="50" ry="30" fill="#3D3D3D"/>
+        <ellipse cx="100" cy="76" rx="47" ry="27" fill="#4A4A4A"/>
+        <ellipse cx="55" cy="56" rx="25" ry="22" fill="#4A4A4A"/>
+        <ellipse cx="55" cy="54" rx="23" ry="20" fill="#555"/>
+        <!-- big ears (roof rats have larger ears) -->
+        <ellipse cx="37" cy="34" rx="16" ry="14" fill="#666"/>
+        <ellipse cx="37" cy="34" rx="12" ry="10" fill="#7A6B6B"/>
+        <ellipse cx="66" cy="32" rx="15" ry="13" fill="#666"/>
+        <ellipse cx="66" cy="32" rx="11" ry="9.5" fill="#7A6B6B"/>
+        <!-- eye (bigger, more alert) -->
+        <circle cx="44" cy="50" r="5.5" fill="#111"/>
+        <circle cx="45" cy="49" r="2.2" fill="#333"/>
+        <circle cx="46" cy="48" r="0.9" fill="#777"/>
+        <!-- nose -->
+        <ellipse cx="32" cy="58" rx="4.5" ry="3.2" fill="#2A2A2A"/>
+        <circle cx="30.5" cy="57.5" r="1.3" fill="#111"/>
+        <!-- whiskers -->
+        <line x1="32" y1="56" x2="10" y2="49" stroke="#777" stroke-width="0.8"/>
+        <line x1="32" y1="58" x2="8" y2="56" stroke="#777" stroke-width="0.8"/>
+        <line x1="32" y1="60" x2="10" y2="65" stroke="#777" stroke-width="0.8"/>
+        <line x1="34" y1="55" x2="16" y2="45" stroke="#777" stroke-width="0.7"/>
+        <line x1="34" y1="61" x2="14" y2="68" stroke="#777" stroke-width="0.7"/>
+        <!-- long tail (roof rats have longer tails) -->
+        <path d="M150 78 Q170 70 185 75 Q198 80 195 95 Q192 108 182 118 Q175 125 168 122 Q162 118 170 108" stroke="#555" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- legs -->
+        <ellipse cx="78" cy="102" rx="9" ry="6" fill="#555"/>
+        <ellipse cx="118" cy="104" rx="8.5" ry="5.5" fill="#555"/>
+        <ellipse cx="74" cy="107" rx="5.5" ry="2.5" fill="#7A6B6B"/>
+        <ellipse cx="116" cy="108" rx="5" ry="2.3" fill="#7A6B6B"/>
+        <!-- belly -->
+        <ellipse cx="95" cy="88" rx="30" ry="12" fill="#555" opacity="0.5"/>
+      </svg>
+      <h3>Black Rat (Roof Rat)</h3>
+      <p>Agile climber that nests in your roof. Excellent at entering through gaps as small as a 20-cent coin. Breeds rapidly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Symptoms -->
+<section class="sec">
+  <div class="sec-label">Warning Signs</div>
+  <h2>Hearing Scratching at Night? You've Got Rats.</h2>
+  <p class="lead">Don't second-guess it. If you're noticing any of these, rats are already nesting in your home.</p>
+  <ul class="symptoms">
+    <li><div class="si">🔊</div>Scratching or scurrying in your walls, ceiling, or roof — especially at night</li>
+    <li><div class="si">💩</div>Small dark droppings near food, in cupboards, or along skirting boards</li>
+    <li><div class="si">⚡</div>Gnaw marks on electrical wiring, pipes, food packaging, or timber</li>
+    <li><div class="si">👃</div>Strong musty, ammonia-like smell in your roof void or enclosed spaces</li>
+    <li><div class="si">🐾</div>Grease marks or smear trails running along walls and beams</li>
+    <li><div class="si">🕳️</div>Holes or gaps in exterior walls, vents, or around pipe entry points</li>
+  </ul>
+</section>
+
+<!-- Danger Zone -->
+<section class="danger">
+  <div class="danger-inner">
+    <div class="sec-label" style="color:var(--red);">Why You Can't Wait</div>
+    <h2>Every Day You Wait, the Problem Gets Exponentially Worse</h2>
+    <p style="color:var(--text-mid);margin-bottom:24px;font-size:1rem;">Rats aren't just a nuisance — they're a genuine health and safety threat to your family and property.</p>
+    <div class="danger-grid">
+      <div class="danger-card">
+        <div class="di">🦠</div>
+        <h3>Disease Carriers</h3>
+        <p>Rats spread salmonella, leptospirosis, and hantavirus through droppings, urine, and contaminated surfaces. Your family is exposed daily.</p>
+      </div>
+      <div class="danger-card">
+        <div class="di">🔥</div>
+        <h3>Fire & Flood Risk</h3>
+        <p>Rats gnaw through electrical wiring and water pipes. Electrical fires and burst pipes are real consequences — costing thousands to repair.</p>
+      </div>
+      <div class="danger-card">
+        <div class="di">📈</div>
+        <h3>1,500+ Offspring/Year</h3>
+        <p>A single pair of rats produces over 1,500 offspring annually. One week of delay turns a small problem into a full infestation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="sec">
+  <div class="sec-label">Our Proven System</div>
+  <h2>How We Eliminate Rats — Permanently</h2>
+  <p class="lead">Not a band-aid. A complete elimination system that removes rats and blocks them from ever returning.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1</div>
+      <div class="step-c">
+        <h3>Full Property Inspection</h3>
+        <p>We inspect every inch — roof void, subfloor, walls, kitchen, garden. We identify the species, severity, activity zones, and every single entry point.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2</div>
+      <div class="step-c">
+        <h3>Strategic Elimination</h3>
+        <p>Tamper-proof bait stations + mechanical traps placed in exact activity zones. All products are pet-safe, child-safe, and eco-friendly. No mess.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">3</div>
+      <div class="step-c">
+        <h3>Entry Point Sealing</h3>
+        <p>Every gap, crack, and opening rats use to enter your property — sealed permanently. This is what stops them from coming back.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4</div>
+      <div class="step-c">
+        <h3>Follow-Up & Guarantee</h3>
+        <p>Free follow-up inspection to confirm complete elimination. If rats return during the warranty period, we come back and re-treat — free. That's our 100% guarantee.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mid CTA -->
+<section class="mid-cta">
+  <h2>Rats Are in Your Home Right Now. Let's Fix It Today.</h2>
+  <p>Same-day service available for Melbourne metro. Call or request a free quote.</p>
+  <div class="mid-cta-btns">
+    <a href="tel:+61XXXXXXXXX" class="btn-amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="#form2" class="btn-outline">Request Free Quote</a>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="sec">
+  <div class="sec-label">Why Prime Pest Solutions</div>
+  <h2>What Makes Us Different From Every Other Pest Company</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="wi">⚡</div>
+      <div>
+        <h3>Same-Day Response</h3>
+        <p>Call before 12pm — we're at your door today. No waiting days for a booking.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="wi">🎯</div>
+      <div>
+        <h3>100% Elimination Guarantee</h3>
+        <p>We don't just reduce the problem. We eliminate it completely — or we come back free.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="wi">🛡️</div>
+      <div>
+        <h3>Entry Point Sealing Included</h3>
+        <p>Most companies skip this. We seal every entry point so rats can't return. That's why our guarantee works.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="wi">🐾</div>
+      <div>
+        <h3>Pet & Child Safe</h3>
+        <p>Tamper-proof stations and eco-friendly products. Safe for your family and pets.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="wi">📋</div>
+      <div>
+        <h3>Licensed & Fully Insured</h3>
+        <p>Licensed Victorian pest control technicians. Full public liability insurance.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="wi">💬</div>
+      <div>
+        <h3>Upfront & Honest</h3>
+        <p>Free quote before any work. We tell you exactly what you need — nothing more, nothing less.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+  <div class="sec-label">Common Questions</div>
+  <h2>Got Questions? We've Got Answers.</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">Is the treatment safe for pets and kids? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">100%. We use tamper-proof bait stations that children and pets physically cannot access. All products meet Australian safety standards. We'll walk you through every precaution before we start.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How fast can you get here? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Same day for calls before 12pm. Most bookings within 24–48 hours. Emergency situations get priority — call us directly and we'll get someone to you fast.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Will one treatment actually fix it? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">In most cases, yes. Our 4-step system is designed to eliminate the entire population and seal entry points so they can't return. We include a free follow-up inspection. If rats come back during the warranty, we re-treat at zero cost.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do I have rats or mice? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Rats leave larger droppings (12–18mm), make louder scratching, and cause more visible gnaw damage. Mice are smaller and quieter with tiny droppings (3–8mm). Either way — we treat both. Our inspection identifies exactly what you're dealing with.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you seal entry points? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">Yes — it's included as standard. This is the step most pest companies skip, which is why rats come back. We identify and seal every gap, crack, and opening to block re-entry permanently.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What areas do you cover? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">All of metropolitan Melbourne. North to Craigieburn and South Morang. South to Cranbourne and Frankston. West to Werribee and Point Cook. East to Ringwood and Doncaster. CBD and everything in between.</div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What's your guarantee exactly? <span class="arr">+</span></button>
+      <div class="faq-a"><div class="faq-a-inner">If rats return within the warranty period after our treatment, we come back and re-treat your property at absolutely no additional cost. That's how confident we are in our elimination system.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Second Form -->
+<section class="mid-cta" id="form2" style="background:var(--green-dark);">
+  <div style="max-width:440px;margin:0 auto;">
+    <h2 style="color:#fff;">Request Your Free Quote</h2>
+    <p style="color:rgba(255,255,255,0.6);margin-bottom:20px;">Takes 10 seconds. We'll call you back within 15 minutes.</p>
+    <form class="hf-fields" onsubmit="event.preventDefault();handleSubmit(this);" style="gap:10px;">
+      <input type="text" name="name" placeholder="Your Name" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
+      <input type="email" name="email" placeholder="Email Address" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
+      <input type="tel" name="phone" placeholder="Phone Number *" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
+      <button type="submit" class="hf-submit">Get My Free Quote →</button>
+    </form>
+  </div>
+</section>
+
+<!-- Suburbs -->
+<section class="sec" style="text-align:center;">
+  <div class="sec-label">Service Areas</div>
+  <h2>Rat Control Across All of Melbourne</h2>
+  <div class="suburbs-wrap">
+    <span class="sub-tag">Melbourne CBD</span>
+    <span class="sub-tag">South Yarra</span>
+    <span class="sub-tag">Richmond</span>
+    <span class="sub-tag">Footscray</span>
+    <span class="sub-tag">Brunswick</span>
+    <span class="sub-tag">Carlton</span>
+    <span class="sub-tag">Fitzroy</span>
+    <span class="sub-tag">Collingwood</span>
+    <span class="sub-tag">St Kilda</span>
+    <span class="sub-tag">Preston</span>
+    <span class="sub-tag">Coburg</span>
+    <span class="sub-tag">Essendon</span>
+    <span class="sub-tag">Moonee Ponds</span>
+    <span class="sub-tag">Box Hill</span>
+    <span class="sub-tag">Glen Waverley</span>
+    <span class="sub-tag">Dandenong</span>
+    <span class="sub-tag">Cranbourne</span>
+    <span class="sub-tag">Frankston</span>
+    <span class="sub-tag">Werribee</span>
+    <span class="sub-tag">Point Cook</span>
+    <span class="sub-tag">Tarneit</span>
+    <span class="sub-tag">Craigieburn</span>
+    <span class="sub-tag">South Morang</span>
+    <span class="sub-tag">Ringwood</span>
+    <span class="sub-tag">Doncaster</span>
+    <span class="sub-tag">Camberwell</span>
+    <span class="sub-tag">Hawthorn</span>
+    <span class="sub-tag">Brighton</span>
+    <span class="sub-tag">Caulfield</span>
+    <span class="sub-tag">Bentleigh</span>
+    <span class="sub-tag">Oakleigh</span>
+    <span class="sub-tag">Clayton</span>
+    <span class="sub-tag">Sunshine</span>
+    <span class="sub-tag">Altona</span>
+    <span class="sub-tag">Williamstown</span>
+    <span class="sub-tag">Kew</span>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <h2>Rats Don't Wait. Neither Should You.</h2>
+  <p>Call now for same-day service across Melbourne. 100% elimination guaranteed.</p>
+  <a href="tel:+61XXXXXXXXX" class="btn-dark">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    Call Now — 04XX XXX XXX
+  </a>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p><strong>Prime Pest Solutions</strong></p>
+  <p style="margin-top:4px;">Pest Problems Solved. First Time.</p>
+  <p style="margin-top:12px;">Melbourne Metropolitan Area &nbsp;|&nbsp; Licensed & Insured &nbsp;|&nbsp; ABN XX XXX XXX XXX</p>
+  <p style="margin-top:8px;"><a href="tel:+61XXXXXXXXX">04XX XXX XXX</a></p>
+  <p style="margin-top:16px;font-size:0.78rem;color:rgba(255,255,255,0.3);">&copy; 2026 Prime Pest Solutions. All rights reserved.</p>
+</footer>
+
+<!-- Sticky Mobile -->
+<div class="sticky-mob">
+  <div class="sticky-mob-inner">
+    <a href="tel:+61XXXXXXXXX" class="s-call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+    <a href="#heroForm" class="s-form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Free Quote
+    </a>
+  </div>
+</div>
+
+<script>
+// FAQ
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const a=item.querySelector('.faq-a');
+    const open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight=null;
+    });
+    if(!open){
+      item.classList.add('open');
+      a.style.maxHeight=a.scrollHeight+'px';
+    }
+  });
+});
+
+// Form submit
+function handleSubmit(form){
+  const btn=form.querySelector('button[type="submit"]');
+  btn.textContent='✓ Request Sent!';
+  btn.disabled=true;
+  btn.style.background='var(--green)';
+  btn.style.color='#fff';
+  // In production: connect to GHL webhook or email
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>

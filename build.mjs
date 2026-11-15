@@ -166,3 +166,16 @@ Sitemap: ${site.domain}/sitemap.xml
 console.log(`\n  ${written.length} pages built + sitemap.xml + robots.txt\n`);
 written.forEach(w => console.log('   ✓ ' + w));
 console.log('');
+
+/* ---------- Standalone landing pages (Google Ads etc.) --------------- */
+const standalonePages = ['rat-control.html'];
+let copied = 0;
+for (const sp of standalonePages) {
+  const src = path.join(process.cwd(), sp);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(OUT, sp));
+    copied++;
+    console.log('   ✓ ' + sp + ' (standalone landing page)');
+  }
+}
+if (copied) console.log(`  ${copied} standalone landing page(s) copied\n`);
