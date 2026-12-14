@@ -12,5 +12,5 @@ window.PCU_CONFIG = {
   /* Fallback inbox — used only if the endpoint above is unreachable,
      in which case the visitor's email app opens pre-filled so the
      enquiry is never simply lost. */
-  email: 'info@pestcontrolunit.au'
+  email: 'info@primepestsolutions.au'
 };

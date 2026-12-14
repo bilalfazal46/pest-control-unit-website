@@ -11,7 +11,7 @@
   // client pre-filled with the booking details (nothing is ever lost).
   var CFG = window.PCU_CONFIG || {};
   var FORM_ENDPOINT = CFG.formEndpoint || '';
-  var BUSINESS_EMAIL = CFG.email || 'info@pestcontrolunit.au';
+  var BUSINESS_EMAIL = CFG.email || 'info@primepestsolutions.au';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
@@ -222,7 +222,14 @@
         success.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       if (viaEmailClient) mailtoFallback(data, opts.subject || 'Website enquiry');
-      if (window.gtag) window.gtag('event', 'generate_lead', { form: opts.name || 'form' });
+      if (window.gtag) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18538821428/NbwrCIL31aodELTu_4dF',
+        'value': 1.0,
+        'currency': 'AUD'
+      });
+      gtag('event', 'generate_lead', { form: opts.name || 'form' });
+    }
     };
 
     if (!FORM_ENDPOINT) { done(true); return; }
@@ -403,7 +410,14 @@
   /* ---------- Phone click tracking ------------------------------------ */
   $$('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      if (window.gtag) window.gtag('event', 'click_to_call');
+      if (window.gtag) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18538821428/pgCbCKq64qodELTu_4dF',
+        'value': 1.0,
+        'currency': 'AUD'
+      });
+      gtag('event', 'click_to_call');
+    }
     });
   });
 })();
