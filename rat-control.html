@@ -750,7 +750,7 @@
       <form class="hf-fields" id="heroForm" onsubmit="event.preventDefault();handleSubmit(this);">
         <input type="text" name="name" placeholder="Your Name" required>
         <input type="email" name="email" placeholder="Email Address" required>
-        <input type="tel" name="phone" placeholder="Phone Number *" required>
+        <input type="tel" name="phone" placeholder="Phone Number *" required pattern="[0-9+\s\-]{8,15}" title="Enter a valid phone number (digits only)">
         <button type="submit" class="hf-submit">Get My Free Quote →</button>
       </form>
       <p class="hf-note">
@@ -1053,7 +1053,7 @@
     <form class="hf-fields" onsubmit="event.preventDefault();handleSubmit(this);" style="gap:10px;">
       <input type="text" name="name" placeholder="Your Name" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
       <input type="email" name="email" placeholder="Email Address" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
-      <input type="tel" name="phone" placeholder="Phone Number *" required style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
+      <input type="tel" name="phone" placeholder="Phone Number *" required pattern="[0-9+\s\-]{8,15}" title="Enter a valid phone number (digits only)" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff;">
       <button type="submit" class="hf-submit">Get My Free Quote →</button>
     </form>
   </div>
@@ -1162,8 +1162,9 @@ function handleSubmit(form){
   btn.textContent='Sending...';
   btn.disabled=true;
   var get=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():'';};
-  if(!get('phone')){btn.textContent='Get My Free Quote \u2192';btn.disabled=false;return;}
-  var payload={name:get('name'),email:get('email'),phone:get('phone'),source:'Rat Control Landing Page',page:location.href,submitted_at:new Date().toISOString()};
+  var ph=get('phone');
+  if(!ph||ph.replace(/[\s\-+]/g,'').length<8||/[a-zA-Z]/.test(ph)){btn.textContent='Get My Free Quote \u2192';btn.disabled=false;alert('Please enter a valid phone number.');return;}
+  var payload={name:get('name'),email:get('email'),phone:ph,source:'Rat Control Landing Page',page:location.href,submitted_at:new Date().toISOString()};
   var go=function(){ window.location.assign('/rat-control-thank-you'); };
   Promise.race([
     fetch(GHL_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){}),
