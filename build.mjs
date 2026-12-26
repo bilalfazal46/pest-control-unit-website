@@ -168,7 +168,7 @@ written.forEach(w => console.log('   ✓ ' + w));
 console.log('');
 
 /* ---------- Standalone landing pages (Google Ads etc.) --------------- */
-const standalonePages = ['rat-control.html'];
+const standalonePages = ['rat-control.html', 'rat-control-thank-you.html'];
 let copied = 0;
 for (const sp of standalonePages) {
   const src = path.join(process.cwd(), sp);

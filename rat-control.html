@@ -1154,48 +1154,35 @@ document.querySelectorAll('.faq-q').forEach(btn=>{
   });
 });
 
-// Form submit — fires Google Ads conversion + sends to GHL
+// Form submit
+var GHL_WEBHOOK='https://services.leadconnectorhq.com/hooks/lXOTNTsySLHSkdwJAw2l/webhook-trigger/VTTHVaVvZgv6sExnvLXN';
 function handleSubmit(form){
+  if(typeof form.reportValidity==='function'&&!form.reportValidity()) return;
   const btn=form.querySelector('button[type="submit"]');
-  const name=form.querySelector('input[name="name"]');
-  const phone=form.querySelector('input[name="phone"]');
-  const email=form.querySelector('input[name="email"]');
-
-  // Fire Google Ads conversion event
-  if(window.gtag){
-    gtag('event','conversion',{
-      'send_to':'AW-18538821428/NbwrCIL31aodELTu_4dF',
-      'value':1.0,
-      'currency':'AUD'
-    });
-    gtag('event','generate_lead',{
-      'event_category':'form',
-      'event_label':'rat_control_quote'
-    });
-  }
-
-  // UI feedback
-  btn.textContent='✓ Request Sent!';
+  btn.textContent='Sending...';
   btn.disabled=true;
-  btn.style.background='var(--green)';
-  btn.style.color='#fff';
+  var get=function(n){var el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():'';};
+  if(!get('phone')){btn.textContent='Get My Free Quote \u2192';btn.disabled=false;return;}
+  var payload={name:get('name'),email:get('email'),phone:get('phone'),source:'Rat Control Landing Page',page:location.href,submitted_at:new Date().toISOString()};
+  var go=function(){ window.location.assign('/rat-control-thank-you'); };
+  Promise.race([
+    fetch(GHL_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){}),
+    new Promise(function(res){ setTimeout(res, 2500); })
+  ]).then(go);
 }
-
-// Track click-to-call as Google Ads conversion
-document.querySelectorAll('a[href^="tel:"]').forEach(link=>{
-  link.addEventListener('click',function(){
-    if(window.gtag){
-      gtag('event','conversion',{
-        'send_to':'AW-18538821428/pgCbCKq64qodELTu_4dF',
-        'value':1.0,
-        'currency':'AUD'
-      });
-      gtag('event','click_to_call',{
-        'event_category':'engagement',
-        'event_label':'rat_control_call'
-      });
-    }
-  });
+// Google Ads call conversion: record the conversion, THEN open the dialer, so the
+// beacon is not cut off when the phone app takes focus (Google's event_callback pattern).
+function gtagReportCall(url){
+  var fired=false;
+  var go=function(){ if(fired) return; fired=true; if(url){ window.location.href=url; } };
+  if(typeof gtag==='function'){
+    gtag('event','conversion',{send_to:'AW-18538821428/pgCbCKq64qodELTu_4dF',value:1.0,currency:'AUD',event_callback:go});
+    setTimeout(go,900);
+  } else { go(); }
+  return false;
+}
+document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+  a.addEventListener('click',function(e){ e.preventDefault(); gtagReportCall(a.getAttribute('href')); });
 });
 
 // Smooth scroll for anchor links
